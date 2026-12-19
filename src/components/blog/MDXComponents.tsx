@@ -9,11 +9,39 @@ import ProteinPerCalorieCalculator from "./ProteinPerCalorieCalculator";
 import CaloriesPerGramCalculator from "./CaloriesPerGramCalculator";
 import ProteinSwapExplorer from "./ProteinSwapExplorer";
 import HomemadeRecipeCalorieCalculator from "./HomemadeRecipeCalorieCalculator";
+import TrackerPortionCalculator from "./TrackerPortionCalculator";
 import EggComparison, { EggCookingFat } from "./EggComparison";
 import TrackedAppStoreLink from "@/components/TrackedAppStoreLink";
 import BlogProductExample from "./BlogProductExample";
 import ProteinPortionChart, { ProteinPortionMeals } from "./ProteinPortionChart";
 import ProteinPortionDownload from "./ProteinPortionDownload";
+
+function TrackerDownloads() {
+  const button =
+    "inline-flex min-h-12 items-center justify-center rounded-xl px-4 py-3 text-sm font-bold !no-underline transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+  return (
+    <div className="my-6 grid gap-3 sm:grid-cols-3">
+      {["Letter", "A4"].map((size) => (
+        <a
+          key={size}
+          download
+          href={`/downloads/calorie-protein-tracker/CalorieCue-Tracker-${size}.pdf`}
+          className={`${button} bg-[#F4DFCF] !text-[#38281F] hover:bg-[#FBEBDD]`}
+        >
+          Download {size === "Letter" ? "US Letter" : size} PDF
+        </a>
+      ))}
+      <a
+        href="https://docs.google.com/spreadsheets/d/1wMMmAqakcLiiy72ej8z0sFnZDNM4aAvTDrr6y2mrqPM/copy"
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${button} bg-[#215344] !text-white hover:bg-[#183C32]`}
+      >
+        Copy Google Sheet
+      </a>
+    </div>
+  );
+}
 
 const CALORIECUE_APP_STORE_URL =
   "https://apps.apple.com/us/app/caloriecue-calorie-counter/id6757112503";
@@ -287,6 +315,8 @@ export function getMDXComponents(contentSlug: string): MDXComponentsType {
     ProteinPerCalorieCalculator,
     CaloriesPerGramCalculator,
     HomemadeRecipeCalorieCalculator,
+    TrackerDownloads,
+    TrackerPortionCalculator,
     EggComparison,
     EggCookingFat,
   };
