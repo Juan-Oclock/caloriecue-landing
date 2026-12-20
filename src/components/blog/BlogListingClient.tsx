@@ -17,6 +17,7 @@ const APP_STORE_URL =
 const PAGE_SIZE = 9;
 
 interface BlogListingClientProps {
+  children: React.ReactNode;
   posts: BlogPostMeta[];
   /** Post pinned to the featured card on the unfiltered first page. */
   featuredPost: BlogPostMeta | null;
@@ -28,6 +29,7 @@ export default function BlogListingClient({
   posts,
   featuredPost,
   featuredKicker,
+  children,
 }: BlogListingClientProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTag, setActiveTag] = useState("");
@@ -233,11 +235,17 @@ export default function BlogListingClient({
                   </button>
                   <span className="text-[13px] text-subtle">
                     Showing {visiblePosts.length} of {filteredPosts.length}
+                    {!isFiltering && (
+                      <a href="#guide-directory" className="ml-3 font-semibold text-primary-dark underline underline-offset-4">
+                        Browse by topic
+                      </a>
+                    )}
                   </span>
                 </div>
               )}
             </>
           )}
+          {!isFiltering && children}
         </div>
       </section>
 

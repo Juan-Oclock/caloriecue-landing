@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Navigation, Footer } from "@/components";
 import { BlogListingClient } from "@/components/blog";
+import GuideDirectory from "@/components/blog/GuideDirectory";
 import { getAllPosts } from "@/lib/blog";
 
 /**
@@ -80,7 +81,9 @@ export default function BlogPage() {
         posts={allPosts}
         featuredPost={featuredPost}
         featuredKicker={pinned ? FEATURED_KICKER : undefined}
-      />
+      >
+        <GuideDirectory posts={allPosts} />
+      </BlogListingClient>
       <Footer />
     </main>
   );
