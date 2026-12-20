@@ -1,2 +1,6 @@
 [project]
 id = "bxhgpvkkeyguovvyqsft"
+
+[functions.onejuan-blog]
+# Public reads for the website. Discovery and mutations require the registered device key.
+verify_jwt = false

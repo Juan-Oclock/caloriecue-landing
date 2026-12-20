@@ -81,7 +81,7 @@ export default function BlogPostCardEditorial({
                 <span />
               )}
               <span className="whitespace-nowrap text-xs text-subtle">
-                {post.readingTime} min
+                {post.readingTime > 0 ? post.readingTime + " min" : "Article"}
               </span>
             </div>
 

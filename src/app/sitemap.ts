@@ -1,3 +1,4 @@
+import { studioPosts } from "@/lib/blog/studio";
 import { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
 
@@ -10,8 +11,9 @@ const STATIC_LAST_MODIFIED = {
   terms: new Date("2026-06-01T00:00:00.000Z"),
 };
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const posts = getAllPosts();
+export const revalidate = 60;
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = [...await studioPosts(), ...getAllPosts()];
 
   const blogEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,

@@ -1,19 +1,21 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import sitemap from '@/app/sitemap';
 import { generateMetadata as generateTagMetadata } from '@/app/blog/tag/[tag]/page';
 import { GOAL_TAGS } from '@/lib/blog';
 
+vi.mock("@/lib/blog/studio", () => ({studioPosts:async()=>[]}));
+
 describe('sitemap SEO hygiene', () => {
-  it('does not submit thin goal tag listing pages to Google', () => {
-    const urls = sitemap().map((entry) => entry.url);
+  it('does not submit thin goal tag listing pages to Google', async () => {
+    const urls = (await sitemap()).map((entry) => entry.url);
 
     for (const tag of GOAL_TAGS) {
       expect(urls).not.toContain(`https://caloriecue.app/blog/tag/${tag}`);
     }
   });
 
-  it('uses stable lastModified dates for static pages', () => {
-    const entries = new Map(sitemap().map((entry) => [entry.url, entry]));
+  it('uses stable lastModified dates for static pages', async () => {
+    const entries = new Map((await sitemap()).map((entry) => [entry.url, entry]));
 
     expect(new Date(entries.get('https://caloriecue.app')!.lastModified!).toISOString()).toBe(
       '2026-07-06T00:00:00.000Z',

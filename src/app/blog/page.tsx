@@ -1,3 +1,4 @@
+import { studioPosts } from "@/lib/blog/studio";
 import type { Metadata } from "next";
 import { Navigation, Footer } from "@/components";
 import { BlogListingClient } from "@/components/blog";
@@ -44,8 +45,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BlogPage() {
-  const allPosts = getAllPosts();
+export const revalidate = 60;
+
+export default async function BlogPage() {
+  const allPosts = [...await studioPosts(), ...getAllPosts()].sort((a,b)=>b.date.localeCompare(a.date));
   const pinned = allPosts.find((post) => post.slug === FEATURED_SLUG);
   const featuredPost = pinned ?? allPosts[0] ?? null;
 
@@ -75,7 +78,7 @@ export default function BlogPage() {
       <Navigation />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd).replace(/</g, "\\u003c") }}
       />
       <BlogListingClient
         posts={allPosts}

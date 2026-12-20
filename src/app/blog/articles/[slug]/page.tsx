@@ -1,0 +1,87 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import { Footer, Navigation } from "@/components";
+import { studioImage, studioPost } from "@/lib/blog/studio";
+
+type Props = { params: Promise<{ slug: string }> };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await studioPost(slug);
+  if (!post) return {};
+  const url = "https://caloriecue.app/blog/articles/" + slug;
+  const cover = post.images.find((i) => i.role === "cover");
+  return {
+    title: post.seo_title,
+    description: post.description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.description,
+      url,
+      publishedTime: post.published_at,
+      images: cover
+        ? [{ url: studioImage(slug, cover.index), alt: cover.alt }]
+        : undefined,
+    },
+  };
+}
+
+export default async function Article({ params }: Props) {
+  const { slug } = await params;
+  const post = await studioPost(slug);
+  if (!post) notFound();
+  // Treat all imported writing as text. Never compile uploaded content as MDX.
+  const media = (role: string) =>
+    post.images.filter((i) => i.role === role).map((image) => (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        key={image.index}
+        src={studioImage(slug, image.index)}
+        alt={image.alt}
+        className="mx-auto my-10 max-h-[48rem] w-auto max-w-full rounded-[20px]"
+      />
+    ));
+  return (
+    <main className="min-h-screen bg-background">
+      <Navigation />
+      <article className="mx-auto max-w-3xl px-6 pb-20 pt-32">
+        <Link href="/blog" className="font-bold text-primary-dark">
+          ← CalorieCue Blog
+        </Link>
+        <h1 className="mb-5 mt-8 text-4xl font-extrabold tracking-tight sm:text-5xl">
+          {post.title}
+        </h1>
+        <time
+          className="text-sm text-muted-foreground"
+          dateTime={post.published_at}
+        >
+          CalorieCue ·{" "}
+          {new Date(post.published_at).toLocaleDateString("en-US", {
+            dateStyle: "long",
+            timeZone: "UTC",
+          })}
+        </time>
+        {media("cover")}
+        <div className="mt-8 text-lg leading-8">
+          {post.markdown.split(/\r?\n/).map((s) => s.trim()).filter(Boolean)
+            .map((line, i) =>
+              line.startsWith("## ")
+                ? (
+                  <h2
+                    key={i}
+                    className="mb-4 mt-12 text-3xl font-bold tracking-tight"
+                  >
+                    {line.slice(3)}
+                  </h2>
+                )
+                : <p key={i} className="mb-5 break-words">{line}</p>
+            )}
+        </div>
+        {media("screenshot")}
+      </article>
+      <Footer />
+    </main>
+  );
+}
