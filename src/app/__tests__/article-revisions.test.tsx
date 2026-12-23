@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
+import manifest from "../../../supabase/functions/onejuan-blog/guides.json";
 import { GET } from "@/app/onejuan-guides.json/route";
 import { generateMetadata } from "@/app/blog/[slug]/page";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
@@ -21,6 +22,7 @@ const change = {
 afterEach(() => vi.unstubAllGlobals());
 it("binds the site catalogue to the original published source", async () => {
   const { guides } = await GET().json();
+  expect(guides).toEqual(manifest.guides);
   expect(guides.length).toBe(getAllPosts().length);
   expect(guides.find((g: { slug: string }) => g.slug === slug)).toMatchObject({
     published: "2026-04-25",

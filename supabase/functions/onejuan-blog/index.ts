@@ -1,3 +1,4 @@
+import catalog from "./guides.json" with { type: "json" };
 const ORIGIN = "https://caloriecue.app";
 const protocol = "onejuan.blog.v1";
 const validSlug = (slug: string) =>
@@ -126,13 +127,8 @@ function address(slug: string, bundled: boolean) {
   return ORIGIN + (bundled ? "/blog/" : "/blog/articles/") + slug;
 }
 async function resolve(slug: string) {
-  const response = await fetch(ORIGIN + "/onejuan-guides.json", {
-    redirect: "error",
-    signal: AbortSignal.timeout(6000),
-    cache: "no-store",
-  });
-  if (!response.ok) throw Error();
-  const catalog = await response.json();
+  // The production site verifies this manifest against its static build.
+  // Service-to-service page loads may receive an interactive browser challenge.
   const guides: {
     slug: string;
     title: string;
@@ -194,6 +190,12 @@ export async function handle(req: Request) {
     const slug = q.get("slug") || "";
     if (q.has("slug") && !validSlug(slug)) return reply({}, 400);
     const filter = "slug=eq." + slug;
+    if (req.method === "GET" && q.get("public") === "catalog") {
+      return reply({
+        site: "caloriecue",
+        version: await digest(JSON.stringify(catalog)),
+      });
+    }
     if (req.method === "GET" && q.get("public") === "changes") {
       return reply(
         await changes(

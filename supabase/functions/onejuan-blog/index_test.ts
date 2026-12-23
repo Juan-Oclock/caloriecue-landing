@@ -13,18 +13,7 @@ const setup = () => {
   let offline = false;
   const fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = new URL(String(input));
-    if (url.pathname === "/onejuan-guides.json") {
-      if (offline) throw Error();
-      return Response.json({
-        site: "caloriecue",
-        guides: [{
-          slug: "guide",
-          title: "Original",
-          published: "2026-04-25",
-          version: "a".repeat(64),
-        }],
-      });
-    }
+    if (offline || url.hostname !== "local.invalid") throw Error();
     const name = url.pathname.split("onejuan_")[1];
     if (init?.method === "POST") {
       const row = JSON.parse(String(init.body));
@@ -73,7 +62,7 @@ const setup = () => {
 const content = {
   siteID: "caloriecue",
   protocol: "onejuan.blog.v1",
-  slug: "guide",
+  slug: "best-free-calorie-counter-apps",
   status: "update",
   title: "New",
   markdown: "## Revised",
@@ -86,10 +75,12 @@ Deno.test("bundled guide cannot be cloned, stale, replayed with other copy or wr
   const { tables, api, fetch, disconnect } = setup();
   globalThis.fetch = fetch;
   try {
-    const snapshot = await (await api("?slug=guide")).json();
+    const snapshot = await (await api("?slug=best-free-calorie-counter-apps"))
+      .json();
     check(
       snapshot.available === false &&
-        snapshot.url === "https://caloriecue.app/blog/guide",
+        snapshot.url ===
+          "https://caloriecue.app/blog/best-free-calorie-counter-apps",
     );
     const body = {
       ...content,
@@ -103,7 +94,8 @@ Deno.test("bundled guide cannot be cloned, stale, replayed with other copy or wr
         {
           ...content,
           status: "publish",
-          url: "https://caloriecue.app/blog/articles/guide",
+          url:
+            "https://caloriecue.app/blog/articles/best-free-calorie-counter-apps",
         },
         id,
         "POST",
@@ -119,7 +111,8 @@ Deno.test("bundled guide cannot be cloned, stale, replayed with other copy or wr
     check((await api("", body, id)).status === 200);
     check((await api("", { ...body, title: "Changed" }, id)).status === 409);
     check((await api("", body)).status === 409);
-    const now = await (await api("?slug=guide")).json();
+    const now = await (await api("?slug=best-free-calorie-counter-apps"))
+      .json();
     check(
       now.version !== snapshot.version && now.published === "2026-04-25" &&
         now.title === "New",
@@ -132,14 +125,19 @@ Deno.test("bundled guide cannot be cloned, stale, replayed with other copy or wr
     check(race.map((r) => r.status).sort().join(",") === "201,409");
     check(tables.revisions.length === 2 && tables.articles.length === 0);
     check((await (await api("?id=" + id)).json()).url === snapshot.url);
-    check((await api("?public=article&slug=guide")).status === 404);
-    const view = await (await api("?public=guide&slug=guide")).json();
+    check(
+      (await api("?public=article&slug=best-free-calorie-counter-apps"))
+        .status === 404,
+    );
+    const view =
+      await (await api("?public=guide&slug=best-free-calorie-counter-apps"))
+        .json();
     check(
       view.markdown === content.markdown && !view.payload_hash &&
         !view.request_id,
     );
     disconnect();
-    check((await api("?slug=guide")).status === 503);
+    check((await api("?slug=best-free-calorie-counter-apps")).status === 503);
   } finally {
     globalThis.fetch = old;
   }

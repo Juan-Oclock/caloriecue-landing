@@ -35,3 +35,9 @@ page views instead. See [Google's page-view guidance](https://developers.google.
 - React 19
 - Tailwind CSS
 - TypeScript
+
+### One Juan guide metadata
+
+The production adapter carries a copy of the public guide catalog because the website can challenge automated requests. The build compares the website catalog with the local copy and checks the deployed adapter digest on Vercel production. No article bodies or authorization data appear in the copy.
+
+For an independent change to bundled MDX guides, pause releases in One Juan, run `node --import tsx scripts/onejuan-catalog.ts`, review the generated public metadata and deploy the matching `onejuan-blog` function including `guides.json` just before deploying the site. Check the production catalog and original URL before resuming. If the site deployment fails, restore the adapter catalog for the still-live site. Routine One Juan updates use stored revisions and require no catalog regeneration.

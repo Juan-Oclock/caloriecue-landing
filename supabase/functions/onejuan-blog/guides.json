@@ -1,0 +1,425 @@
+{
+  "site": "caloriecue",
+  "guides": [
+    {
+      "slug": "free-printable-calorie-protein-tracker",
+      "title": "Free Printable Calorie and Protein Tracker (PDF + Google Sheets)",
+      "published": "2026-12-20",
+      "version": "c2662bbd46cb034bfd85216e8ef9c76e61aae41ef3fab0da2a54a3b5439ef9f7"
+    },
+    {
+      "slug": "weigh-food-raw-or-cooked",
+      "title": "Should You Weigh Food Raw or Cooked? A Practical Tracking Guide",
+      "published": "2026-11-03",
+      "version": "36c1391a93a57b5ba8208e30592b0e96048ca3291ada2613ced0957c4fab82f1"
+    },
+    {
+      "slug": "what-does-2000-calories-look-like",
+      "title": "What Does 2,000 Calories Look Like? A Visual Day of Eating",
+      "published": "2026-11-02",
+      "version": "b01b16510faf529facd5ebeeaebcd89350f752eb96a806685e2bcd4c8f02e376"
+    },
+    {
+      "slug": "what-does-100-calories-look-like",
+      "title": "What Does 100 Calories Look Like? 40 Everyday Foods in Grams",
+      "published": "2026-10-26",
+      "version": "bfce27ff57f26d80f3feed031b4aa295a1d51c890a3453a593f3b29182672230"
+    },
+    {
+      "slug": "what-does-30g-of-protein-look-like",
+      "title": "What Does 30g of Protein Look Like? 8 Food Portions + Free Chart",
+      "published": "2026-10-23",
+      "version": "bf162c14e3785e64690a9e65e47c30ee7c83de31abd98ecf0c3b10e53aad8eb3"
+    },
+    {
+      "slug": "cronometer-vs-myfitnesspal",
+      "title": "Cronometer vs MyFitnessPal: Which Free Version Should You Choose?",
+      "published": "2026-10-18",
+      "version": "3d55b36e210102efde12de6f51b8fae62c27acb701b4a88e1f64d1ec6eab3448"
+    },
+    {
+      "slug": "cronometer-vs-fatsecret",
+      "title": "Cronometer vs fatsecret: Which Free Calorie Tracker Should You Choose?",
+      "published": "2026-10-09",
+      "version": "f96654b7e31917458a12b902789c7f1e719de50165418693e72b1b6aeb33e815"
+    },
+    {
+      "slug": "greek-yogurt-calories-protein",
+      "title": "Greek Yogurt Calories and Protein: Serving Sizes and Fat Levels",
+      "published": "2026-10-03",
+      "version": "c21ffa789d8d6bfe08a19b44e7d0ab3d9411b29a5eb6970cd336d6b5875f3b6a"
+    },
+    {
+      "slug": "egg-calories-protein",
+      "title": "Eggs Calories and Protein: Whole Eggs vs Egg Whites",
+      "published": "2026-09-29",
+      "version": "7e806b1b5a87548764aaac400e963a881edb9c195bac20a909b321019e8bdd36"
+    },
+    {
+      "slug": "canned-tuna-calories-protein",
+      "title": "Canned Tuna Calories and Protein: Water vs Oil, Drained Weight Explained",
+      "published": "2026-09-24",
+      "version": "d30f3486d5ee595463dd1f18edbe838464548a2c5189e7e1dcf0531c0f186072"
+    },
+    {
+      "slug": "chicken-breast-calories-protein",
+      "title": "Chicken Breast Calories and Protein: Raw vs Cooked, by Serving Size",
+      "published": "2026-09-19",
+      "version": "abb79d52f2f9b09ef73303a8e6879cba43029547dbf71156fa53f093f083804c"
+    },
+    {
+      "slug": "shrimp-calories-protein",
+      "title": "Shrimp Calories and Protein: Raw vs Cooked, by Serving Size",
+      "published": "2026-09-10",
+      "version": "942c4cb1d8b21256f54fb06498c0b209f431ee8e5d3b93b9627fb4e2362fcede"
+    },
+    {
+      "slug": "fatsecret-vs-myfitnesspal",
+      "title": "fatsecret vs MyFitnessPal: Which Free App Is Better?",
+      "published": "2026-09-05",
+      "version": "258f81c9a7758b20348343a8d20f0ec8453c5275d7bfc26411ab9ab314ddc0ad"
+    },
+    {
+      "slug": "macro-tracking-cheat-sheet",
+      "title": "Macro Tracking Cheat Sheet: Protein, Carb and Fat Foods (Free PDF)",
+      "published": "2026-08-09",
+      "version": "b22083a35c42d98d97f46fcd3b00f8cab051341c1a48424107865b56d13bb90c"
+    },
+    {
+      "slug": "how-to-calculate-calories-in-homemade-food",
+      "title": "How to Calculate Calories in Homemade Food (Recipe Formula + Calculator)",
+      "published": "2026-08-05",
+      "version": "17be5f92fc390aaef2a8eaa65c23c3ad8c9bacc17af3c440c31ba4295560c1c9"
+    },
+    {
+      "slug": "high-calorie-low-protein-foods",
+      "title": "High-Calorie, Low-Protein Foods: 30 Foods Ranked by Protein Cost (+ Swap Tool)",
+      "published": "2026-07-22",
+      "version": "f32fde684a7ab2c2880b4fb012a587fd1df85387f69e2ad304ba9f8f8f269649"
+    },
+    {
+      "slug": "calories-per-gram",
+      "title": "Calories per Gram: Protein, Carbs, Fat and Alcohol (Chart + Calculator)",
+      "published": "2026-07-15",
+      "version": "c78c34ab117377d38414e2b1a6b9717f038697c6154aa1a48b307178c26f6e1d"
+    },
+    {
+      "slug": "calorie-counting-meal-prep",
+      "title": "Calorie Counting Meal Prep: 5 High-Protein Days You Can Log in Under 2 Minutes",
+      "published": "2026-07-06",
+      "version": "d8bf17dcd8c4c81dc053bc1afda40bff9a578c9158832911b2c11b2a08ff6d9d"
+    },
+    {
+      "slug": "how-to-count-calories-without-a-food-scale",
+      "title": "How to Count Calories Without a Food Scale",
+      "published": "2026-06-27",
+      "version": "6a885738b0d22872e38fce21b1dec8f86c1120b11f8306f85a80b43948c6566a"
+    },
+    {
+      "slug": "calorie-counting-grocery-list",
+      "title": "Calorie Counting Grocery List: 75+ Foods to Buy by Aisle",
+      "published": "2026-06-20",
+      "version": "06225a0cd6996196eb5373044e3c8af75dac4b0be6da05b2cbdfabcc5feaa4e4"
+    },
+    {
+      "slug": "track-protein-without-weighing",
+      "title": "How to Track Protein Without Weighing Your Food",
+      "published": "2026-06-17",
+      "version": "ec716f22f99b9c9e1d37db364d5d59f16857e4ca7db30ecb32426f25e66c1b09"
+    },
+    {
+      "slug": "why-am-i-always-hungry",
+      "title": "Why Am I Always Hungry? (8 Real Reasons, and How to Fix Each One)",
+      "published": "2026-06-10",
+      "version": "d4dd94f1918f905e2855564904aee1578ee855417ffdaa592ab14f95380f85ee"
+    },
+    {
+      "slug": "cheat-meals-vs-cheat-days",
+      "title": "Cheat Meals vs. Cheat Days (What the Research Actually Says)",
+      "published": "2026-06-08",
+      "version": "99712d39fa7b09bc6680f5eac1bd1c3bd75f53f4a23c7d7cbfd73b87ec00f42a"
+    },
+    {
+      "slug": "how-much-protein-per-day-to-lose-weight",
+      "title": "How Much Protein Per Day to Lose Weight (The Honest Answer)",
+      "published": "2026-06-06",
+      "version": "4ea22c84c2ae516a2d0d6a825dc01594b64061a7136ddffd14ae37c07839716e"
+    },
+    {
+      "slug": "why-your-weight-fluctuates-daily",
+      "title": "Why Your Weight Fluctuates Daily (And When to Actually Worry)",
+      "published": "2026-05-30",
+      "version": "9b436c7eb8a7610b19271ebb6eb25c0b0a8db22fcb4b56b95a1a079ae9a128bc"
+    },
+    {
+      "slug": "how-to-stop-eating-at-night",
+      "title": "How to Stop Eating at Night (The Real Reasons You Can't)",
+      "published": "2026-05-28",
+      "version": "286d79de9ee45136e02daa82ea6fad7ab473b8957879bf9199ac115518088bca"
+    },
+    {
+      "slug": "protein-per-calorie",
+      "title": "Protein Per Calorie Chart: Foods With the Best Ratio",
+      "published": "2026-05-26",
+      "version": "597996b93258ccf34d936f2c15d043ac385367d0a8b9bee89d6eb5ea1aceaeab"
+    },
+    {
+      "slug": "calorie-tracking-on-ozempic",
+      "title": "Calorie Tracking on Ozempic: How to Hit Protein Goals Without Losing Muscle (2026 Guide)",
+      "published": "2026-05-20",
+      "version": "4991af542eeb939009e08e6e1225bb0188f8c935ec4b2e812bff2bede3bf3135"
+    },
+    {
+      "slug": "how-sleep-affects-weight-loss",
+      "title": "How Sleep Affects Weight Loss (More Than You Think)",
+      "published": "2026-05-18",
+      "version": "b111d2626605e4a8c40976fb98d98f1486ba42dbf9dc86173910105a8c120485"
+    },
+    {
+      "slug": "how-to-maintain-weight-loss",
+      "title": "How to Maintain Weight Loss (After You've Hit Your Goal)",
+      "published": "2026-05-13",
+      "version": "3a7c87e0ea7f559a2fa8c7cc4d5fe7f0dc1ea09c7bc693acbba6ce0363966e75"
+    },
+    {
+      "slug": "what-to-drink-to-lose-weight",
+      "title": "What to Drink to Lose Weight: Best Drinks, Worst Drinks, and Simple Swaps",
+      "published": "2026-05-11",
+      "version": "6f13c680499ae0e301f601a307fcc2a91271af74dd812e64607e776f257d233f"
+    },
+    {
+      "slug": "best-sources-of-protein",
+      "title": "Best Sources of Protein for Weight Loss (Ranked by What Actually Matters)",
+      "published": "2026-05-08",
+      "version": "bb3eddc4224def0e3f99a118ca0c9c23cfc4b59159c3e67ccd8010b425f600fa"
+    },
+    {
+      "slug": "high-protein-low-calorie-grocery-list",
+      "title": "High-Protein Low-Calorie Grocery List: 75 Foods by Aisle",
+      "published": "2026-05-05",
+      "version": "41dd358af7429d0a5d6aa785d73d062a20765db2d62ad0092ae0a9106841e23b"
+    },
+    {
+      "slug": "calorie-counting-vs-macro-counting",
+      "title": "Calorie Counting vs. Macro Counting: Which Is Right for You? (Honest Comparison)",
+      "published": "2026-04-29",
+      "version": "c987191625611175e91f3981ee734d9486905a7f61dece5b6c9a341a33beee1b"
+    },
+    {
+      "slug": "how-to-eat-more-protein",
+      "title": "How to Eat More Protein: A Practical Guide for Weight Loss (Without Forcing It)",
+      "published": "2026-04-27",
+      "version": "0f44e2ed94e3c5fea040b0c30dea6f116bb09eeda266f8b6c189b4ac86bc0f6f"
+    },
+    {
+      "slug": "best-free-calorie-counter-apps",
+      "title": "Best Free Calorie Counter Apps in 2026 (Honest Comparison)",
+      "published": "2026-04-25",
+      "version": "221c113aa7178094951fdf9e80829b255e3531c4ec0a974177a732a6dd20fe30"
+    },
+    {
+      "slug": "how-to-count-calories",
+      "title": "How to Count Calories: A Step-by-Step Guide for Accurate Tracking (2026)",
+      "published": "2026-04-23",
+      "version": "10d724c26f9fc964ee6e26af4d3f2b9bee54bc9be0c5091ea7a3442340045383"
+    },
+    {
+      "slug": "how-to-stay-consistent-with-calorie-counting",
+      "title": "How to Stay Consistent with Calorie Counting (When You Really Don't Feel Like It)",
+      "published": "2026-04-20",
+      "version": "831988de1829c32402834143365f84d40ff6fc4ce86e7b8566869a2ba9f4a26d"
+    },
+    {
+      "slug": "calories-in-food-list",
+      "title": "Calories in Food List: 200+ Common Foods With Servings",
+      "published": "2026-04-17",
+      "version": "b62bcda01fbaace96e452cf24195a2185611233db9128a0ebfa38dc8c12c7150"
+    },
+    {
+      "slug": "calorie-counting-diet-plan",
+      "title": "Calorie Counting Diet Plan: A Flexible 7-Day Meal Plan That Actually Works",
+      "published": "2026-04-15",
+      "version": "8305824fcf67aa565e4816af6b02891b618f0e684d26026ab0c18dbe33e4b73d"
+    },
+    {
+      "slug": "how-to-track-calories",
+      "title": "How to Track Calories: 5 Beginner Steps That Actually Stick",
+      "published": "2026-04-12",
+      "version": "b02f8a000a9f5b6be3ed4897b0679f2dd6fddb74f6eabefe8ff6e5cb97667ccc"
+    },
+    {
+      "slug": "high-protein-meals-under-500-calories",
+      "title": "15 High-Protein Meals Under 500 Calories + 5 Snack Ideas",
+      "published": "2026-04-10",
+      "version": "cfd27298886545a4da58e64a30f9d7caf1a579be59de0792708d8a6e1d7ba793"
+    },
+    {
+      "slug": "why-calorie-deficit-isnt-working",
+      "title": "Why Your Calorie Deficit Isn't Working (And Exactly How to Fix It)",
+      "published": "2026-04-06",
+      "version": "38de0ee895cf923dc80acf9372313e29224b5e6df0fdbab1efcdc2de929256ed"
+    },
+    {
+      "slug": "what-to-do-after-downloading-calorie-tracker",
+      "title": "What to Do After You Download a Calorie Tracker (Your 7-Day Quick Start)",
+      "published": "2026-04-02",
+      "version": "fe72982beba0926171df6fef533cb039be334524b323a530f03b1dd6e9f5ea03"
+    },
+    {
+      "slug": "tdee-calculator-guide",
+      "title": "Free TDEE Calculator — How Many Calories You Burn Daily",
+      "published": "2026-03-31",
+      "version": "69fbb99d6e99ffb1818c3ad29f7db7697d347f119619944b1910b6494c086aaa"
+    },
+    {
+      "slug": "calorie-counting-cheat-sheet",
+      "title": "The Complete Calorie Counting Cheat Sheet (Free Printable PDF)",
+      "published": "2026-03-29",
+      "version": "37baaeaad7341b11f30189e0c52aaa3b91368bc556285ff004be9d7018992829"
+    },
+    {
+      "slug": "how-to-speed-up-metabolism",
+      "title": "How to Speed Up Your Metabolism: What Actually Works (and What's a Myth)",
+      "published": "2026-03-28",
+      "version": "a83cfd6f7f58148a05a9bd4f66627416d3fe555b94943b879bfde031c9f82386"
+    },
+    {
+      "slug": "high-protein-low-calorie-foods",
+      "title": "Foods High in Protein and Low in Calories: 40 Best Options Ranked",
+      "published": "2026-03-26",
+      "version": "22d56d4666a13f7c2c5c60f34238eeafb5cdb41605582f5fa5d35e038a5ee91d"
+    },
+    {
+      "slug": "how-to-lose-weight-fast",
+      "title": "How to Lose Weight Fast (Without Destroying Your Metabolism)",
+      "published": "2026-03-24",
+      "version": "44e7572e50826cf12425c33edbdaa71fe68845a521dc6b7caa28479c135fbcb2"
+    },
+    {
+      "slug": "calories-in-popular-foods",
+      "title": "Calories in Popular Foods: A Visual Cheat Sheet You'll Actually Use",
+      "published": "2026-03-22",
+      "version": "f5884e3bc937e6f54863c8a764ade6fdf98f3a08168c46ee1a00561d3a688266"
+    },
+    {
+      "slug": "how-to-break-weight-loss-plateau",
+      "title": "Stuck in a Weight Loss Plateau? The 7-Step Diagnostic Playbook (In Order)",
+      "published": "2026-03-20",
+      "version": "99e508bfb0e0b1d51f549a3446e8fbae9d7f1c1256948e48240418b57e1f08ca"
+    },
+    {
+      "slug": "how-to-track-calories-eating-out",
+      "title": "How to Track Calories When Eating Out (Without Ruining the Meal)",
+      "published": "2026-03-18",
+      "version": "606e7fb004c23cb99fcc087f97be6aaa351ad7880c056bf1a58c7b83b49f38f7"
+    },
+    {
+      "slug": "healthy-snacks-for-weight-loss",
+      "title": "Healthy Snacks for Weight Loss: 20 Snacks Under 200 Calories",
+      "published": "2026-03-17",
+      "version": "e907e1ff15bcc414c86e11ed4a445170be4682eb015156eff079cd740a3aa8cc"
+    },
+    {
+      "slug": "what-does-1500-calories-look-like",
+      "title": "What Does 1,500 Calories Look Like? A Visual Day of Eating",
+      "published": "2026-03-14",
+      "version": "5c91ac44ff06eb1832b5f81ed41c85a53aaef91fea5b128b51135d5c30be76aa"
+    },
+    {
+      "slug": "intermittent-fasting-and-calorie-counting",
+      "title": "Intermittent Fasting and Calorie Counting: Do You Need Both?",
+      "published": "2026-03-13",
+      "version": "e274bb3fee62e8144a17adbd700b44be333e6a873e02359d9b14e446e09a2a36"
+    },
+    {
+      "slug": "volume-eating",
+      "title": "Volume Eating: How to Eat More Food and Still Lose Weight",
+      "published": "2026-03-11",
+      "version": "f434790bc302637bf22604c501ec54120936e77fc516e1676ab20a39e2484351"
+    },
+    {
+      "slug": "how-to-lose-belly-fat",
+      "title": "How to Lose Belly Fat: What Actually Works (According to Science)",
+      "published": "2026-03-09",
+      "version": "41aedfa2f42a6cd52b02887ef845e80f0fed3f68f4eeb1d39d83c4d8637d4e14"
+    },
+    {
+      "slug": "track-calories-without-obsessing",
+      "title": "How to Track Calories Without Obsessing Over Every Number",
+      "published": "2026-03-07",
+      "version": "71cc7f2cae299d9b584f07104f03d4d21ff22e615309f032edca2a5e16f7c846"
+    },
+    {
+      "slug": "how-to-start-counting-calories",
+      "title": "How to Start Counting Calories Without Burning Out: The 4-Week Beginner Ramp",
+      "published": "2026-03-05",
+      "version": "ba6c003e7e6a884af935d739d10c4625a3bdc4a0792304f17cc47660ed80fecc"
+    },
+    {
+      "slug": "best-calorie-tracker-app",
+      "title": "Best AI Calorie Tracker Apps in 2026: Tested Comparison",
+      "published": "2026-03-04",
+      "version": "d76666539e6cc13b94db51196d79ecde6ee6c33e62ae6a7f7fb64084b36e9329"
+    },
+    {
+      "slug": "what-to-eat-to-lose-weight",
+      "title": "What to Eat to Lose Weight: A Simple, No-Nonsense Food Guide",
+      "published": "2026-03-01",
+      "version": "210d1d6eab08182756307d55017500da68c7cfe9aaf4f44ce40a1e483173cdf3"
+    },
+    {
+      "slug": "portion-control-guide",
+      "title": "Portion Control Guide: How to Eat the Right Amount Without Counting Every Calorie",
+      "published": "2026-02-28",
+      "version": "3170e7d7178c5c1423d0efab199c1ca53a60ebbe097c6b40b79551d0d8283bd0"
+    },
+    {
+      "slug": "how-to-stop-overeating",
+      "title": "How to Stop Overeating: 8 Science-Backed Strategies That Actually Work",
+      "published": "2026-02-26",
+      "version": "e0cde70e4af3714dbf0e67a75a81e6e577d83183865578cb713c20fad3df476b"
+    },
+    {
+      "slug": "how-to-count-macros",
+      "title": "How to Count Macros: A Beginner's Guide",
+      "published": "2026-02-23",
+      "version": "2f7e118d703a2a24a3553fe979dd8f78fc037bdafc7e072a023754a59c15e6e5"
+    },
+    {
+      "slug": "how-many-calories-should-i-eat",
+      "title": "How Many Calories Should I Eat? Calculate Your Daily Target",
+      "published": "2026-02-20",
+      "version": "4a873dcf9e0ac984fcb357718da7c0451c74e2e26518153dc1f05148a3302d74"
+    },
+    {
+      "slug": "how-to-calculate-calorie-deficit",
+      "title": "The Calorie Deficit Formula: How to Calculate Yours with Mifflin-St Jeor (Worked Examples)",
+      "published": "2026-02-18",
+      "version": "c54857fef1bfc1abc879c5584b9a9df25b61903a81726e828894a194f959cb12"
+    },
+    {
+      "slug": "does-calorie-counting-work",
+      "title": "Does Calorie Counting Actually Work? 7 Science-Backed Benefits of Tracking Your Food",
+      "published": "2026-02-14",
+      "version": "9a3b64993c3c65057bd515d9b636023b8adf75a9f286b8d9a51f3d8ab9b378c0"
+    },
+    {
+      "slug": "how-photo-food-logging-works",
+      "title": "How Photo Food Logging Works: What to Check Before You Log",
+      "published": "2026-02-01",
+      "version": "b680045d0a7c80447c2505c634f1c6301d6b012c5efba2a031f0add9a8069109"
+    },
+    {
+      "slug": "meal-prep-for-beginners",
+      "title": "Meal Prep for Beginners: A Simple Week-by-Week Plan",
+      "published": "2026-01-10",
+      "version": "60bf9d9126dcd5d94811dd3fc2bfe31bcb669e21be250cd734b54fdf09eb080f"
+    },
+    {
+      "slug": "ai-calorie-tracking-guide",
+      "title": "AI Calorie Tracking Guide: How Photo Food Logging Works, Accuracy, and When to Trust It",
+      "published": "2025-12-15",
+      "version": "ac3e45391a8cc3dae73da9a5324a3fc93484d8fedb91e865b44634be414f3b1a"
+    }
+  ]
+}
