@@ -1,5 +1,7 @@
-import { getAllPosts } from "@/lib/blog";
 
+
+import { publishedPosts } from "@/lib/blog/revisions";
+export const revalidate = 60;
 export const dynamic = "force-static";
 
 function escapeXml(text: string): string {
@@ -12,8 +14,8 @@ function escapeXml(text: string): string {
 }
 
 export async function GET() {
-  const posts = getAllPosts();
-  const newestPostDate = posts[0]?.dateModified ?? posts[0]?.date;
+  const posts = (await publishedPosts()).sort((a,b) => b.date.localeCompare(a.date));
+  const newestPostDate = posts.map(p => p.dateModified ?? p.date).sort().at(-1);
   const lastBuildDate = newestPostDate
     ? new Date(newestPostDate).toUTCString()
     : new Date(0).toUTCString();
@@ -48,7 +50,7 @@ export async function GET() {
   return new Response(xml, {
     headers: {
       "Content-Type": "application/rss+xml; charset=utf-8",
-      "Cache-Control": "public, max-age=3600, s-maxage=3600",
+      "Cache-Control": "public, max-age=60, s-maxage=60",
     },
   });
 }

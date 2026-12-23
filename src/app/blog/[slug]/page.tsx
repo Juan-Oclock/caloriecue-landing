@@ -9,7 +9,9 @@ import { Navigation, Footer } from "@/components";
 import { TableOfContents, ShareButtons, RelatedPosts, NewsletterSection, BlogTldr, ReadingProgress, getMDXComponents } from "@/components/blog";
 import TrackedAppStoreLink from "@/components/TrackedAppStoreLink";
 import { AppleLogo } from "@/components/AppStoreButton";
-import { getAllPosts, getPostBySlug, extractHeadings, GOAL_TAGS } from "@/lib/blog";
+import { guidePost } from "@/lib/blog/revisions";
+import StudioMarkdown from "@/components/blog/StudioMarkdown";
+import { getAllPosts, extractHeadings, GOAL_TAGS } from "@/lib/blog";
 import { getTagMeta, primaryTag } from "@/lib/blog/tag-meta";
 
 const APP_STORE_URL = "https://apps.apple.com/us/app/caloriecue-calorie-counter/id6757112503";
@@ -29,6 +31,7 @@ function formatArticleDate(date: string): string {
 }
 
 export const dynamicParams = false;
+export const revalidate = 60;
 
 export async function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
@@ -40,7 +43,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await guidePost(slug);
   if (!post) return {};
 
   return {
@@ -55,6 +58,7 @@ export async function generateMetadata({
       type: "article",
       url: `https://caloriecue.app/blog/${post.slug}`,
       publishedTime: post.date,
+      modifiedTime: post.dateModified ?? post.date,
       authors: [post.author],
       tags: post.tags,
       images: [
@@ -86,12 +90,12 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await guidePost(slug);
   if (!post) notFound();
 
   const headings = extractHeadings(post.content);
 
-  const { content } = await compileMDX({
+  const { content } = post.revised ? { content: <StudioMarkdown text={post.content} /> } : await compileMDX({
     source: post.content,
     components: getMDXComponents(post.slug),
     options: { mdxOptions: { remarkPlugins: [remarkGfm, remarkUnwrapImages] } },
@@ -189,16 +193,16 @@ export default async function BlogPostPage({
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }}
       />
       {faqJsonLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
         />
       )}
 
@@ -297,6 +301,7 @@ export default async function BlogPostPage({
                 <span className="flex flex-col gap-0.5">
                   <span className="text-[15px] font-bold">{post.author}</span>
                   <span className="text-[13px] text-white/80">
+                    {post.revised && <span>Updated {formatArticleDate(post.dateModified ?? post.date)} · Published </span>}
                     <time dateTime={post.date}>{formatArticleDate(post.date)}</time> ·{" "}
                     {post.readingTime} min read
                   </span>

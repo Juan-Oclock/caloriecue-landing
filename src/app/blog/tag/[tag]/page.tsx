@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Navigation, Footer } from "@/components";
 import { BlogPostCardEditorial } from "@/components/blog";
+import { revisedPosts } from "@/lib/blog/revisions";
 import { GOAL_TAGS, getPostsByTag, type GoalTag } from "@/lib/blog";
 
 interface PageProps {
@@ -82,12 +83,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
+export const revalidate = 60;
+
 export default async function BlogTagPage({ params }: PageProps) {
   const { tag } = await params;
   if (!isGoalTag(tag)) notFound();
 
   const meta = GOAL_META[tag];
-  const posts = getPostsByTag(tag);
+  const posts = await revisedPosts(getPostsByTag(tag));
 
   return (
     <main className="min-h-screen bg-background">

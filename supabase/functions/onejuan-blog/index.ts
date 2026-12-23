@@ -114,11 +114,78 @@ async function store(path: string, body?: string) {
 async function rows(path: string): Promise<Article[]> {
   return (await store(path)).json();
 }
-function receipt(row: Pick<Article, "request_id" | "slug">, status = 200) {
+type Revision = Omit<Article, "images" | "published_at"> & {
+  bundled: boolean;
+  revision: number;
+  modified_at: string;
+};
+async function changes(path: string): Promise<Revision[]> {
+  return (await store(path)).json();
+}
+function address(slug: string, bundled: boolean) {
+  return ORIGIN + (bundled ? "/blog/" : "/blog/articles/") + slug;
+}
+async function resolve(slug: string) {
+  const response = await fetch(ORIGIN + "/onejuan-guides.json", {
+    redirect: "error",
+    signal: AbortSignal.timeout(6000),
+    cache: "no-store",
+  });
+  if (!response.ok) throw Error();
+  const catalog = await response.json();
+  const guides: {
+    slug: string;
+    title: string;
+    published: string;
+    version: string;
+  }[] = catalog.guides;
+  if (
+    catalog.site !== "caloriecue" || !Array.isArray(guides) || !guides.length ||
+    !guides.every((g) =>
+      validSlug(g.slug) && /^[0-9a-f]{64}$/.test(g.version) && g.title &&
+      g.published
+    ) ||
+    new Set(guides.map((g) => g.slug)).size !== guides.length
+  ) throw Error();
+  const guide = guides.find((g) => g.slug === slug);
+  const [article] = await rows(
+    "articles?select=slug,title,published_at,payload_hash&slug=eq." + slug,
+  );
+  const [latest] = await changes(
+    "latest?select=slug,revision,bundled,title,payload_hash,request_id&slug=eq." +
+      slug,
+  );
+  if (
+    (guide && article) ||
+    (latest && (!guide && !article || latest.bundled !== !!guide))
+  ) return null;
+  const url = address(slug, !!guide);
+  const capability = "caloriecue.revisions.v1";
+  if (!guide && !article) {
+    return { url, capability, available: true, revision: 0 };
+  }
+  const source = guide?.version ?? article.payload_hash;
+  return {
+    url,
+    capability,
+    available: false,
+    revision: latest?.revision ?? 0,
+    title: latest?.title ?? guide?.title ?? article.title,
+    published: guide?.published ?? article.published_at.slice(0, 10),
+    version: await digest(
+      JSON.stringify([url, source, latest?.request_id, latest?.payload_hash]),
+    ),
+  };
+}
+function receipt(
+  row: Pick<Article, "request_id" | "slug"> & { bundled?: boolean },
+  status = 200,
+) {
   return reply({
     status: "published",
     id: row.request_id,
-    url: ORIGIN + "/blog/articles/" + row.slug,
+    url: address(row.slug, row.bundled === true),
+    operation: row.bundled === undefined ? "create" : "update",
   }, status);
 }
 export async function handle(req: Request) {
@@ -127,6 +194,20 @@ export async function handle(req: Request) {
     const slug = q.get("slug") || "";
     if (q.has("slug") && !validSlug(slug)) return reply({}, 400);
     const filter = "slug=eq." + slug;
+    if (req.method === "GET" && q.get("public") === "changes") {
+      return reply(
+        await changes(
+          "latest?select=slug,bundled,title,description,modified_at&limit=1000",
+        ),
+      );
+    }
+    if (req.method === "GET" && q.get("public") === "guide" && slug) {
+      const [change] = await changes(
+        "latest?select=slug,title,description,seo_title,markdown,modified_at&bundled=eq.true&" +
+          filter,
+      );
+      return change ? reply(change) : reply({}, 404);
+    }
     if (req.method === "GET" && q.get("public") === "list") {
       return reply(
         await rows(
@@ -140,8 +221,13 @@ export async function handle(req: Request) {
           filter,
       );
       if (!row) return reply({}, 404);
+      const [change] = await changes(
+        "latest?select=title,description,seo_title,markdown,modified_at&bundled=eq.false&" +
+          filter,
+      );
       return reply({
         ...row,
+        ...change,
         images: row.images.map(({ role, alt }, index) => ({
           role,
           alt,
@@ -182,12 +268,15 @@ export async function handle(req: Request) {
         const [row] = await rows(
           "articles?select=request_id,slug&request_id=eq." + id,
         );
-        return row ? receipt(row) : reply({}, 404);
+        if (row) return receipt(row);
+        const [change] = await changes(
+          "revisions?select=request_id,slug,bundled&request_id=eq." + id,
+        );
+        return change ? receipt(change) : reply({}, 404);
       }
       if (slug) {
-        return reply({
-          available: !(await rows("articles?select=slug&" + filter)).length,
-        });
+        const target = await resolve(slug);
+        return target ? reply(target) : reply({}, 409);
       }
       return reply({
         protocol,
@@ -195,7 +284,8 @@ export async function handle(req: Request) {
         name: "CalorieCue · caloriecue.app/blog",
       });
     }
-    if (req.method !== "POST") return reply({}, 405);
+    const updating = req.method === "PATCH";
+    if ((!updating && req.method !== "POST") || q.size) return reply({}, 405);
     const id = req.headers.get("Idempotency-Key")?.toLowerCase();
     if (
       !id || !uuid.test(id) ||
@@ -216,9 +306,67 @@ export async function handle(req: Request) {
       }
       text += decoder.decode(value, { stream: true });
     }
-    const content = validate(JSON.parse(text + decoder.decode()) ?? {});
-    if (!content) return reply({}, 422);
-    const payload_hash = await digest(JSON.stringify(content));
+    const body = JSON.parse(text + decoder.decode()) ?? {};
+    if (body.status !== (updating ? "update" : "publish")) {
+      return reply({}, 422);
+    }
+    const content = validate({ ...body, status: "publish" });
+    if (
+      !content ||
+      (updating &&
+        (content.images.length || typeof body.expectedVersion !== "string")) ||
+      (!updating && body.expectedVersion !== undefined)
+    ) return reply({}, 422);
+    const payload_hash = await digest(
+      JSON.stringify(
+        updating ? [content, body.url, body.expectedVersion] : content,
+      ),
+    );
+    const lookup = "request_id=eq." + id;
+    const [prior] = await changes(
+      "revisions?select=request_id,slug,bundled,payload_hash&" + lookup,
+    );
+    if (prior) {
+      return updating && prior.payload_hash === payload_hash
+        ? receipt(prior)
+        : reply({}, 409);
+    }
+    const [created] = await rows(
+      "articles?select=request_id,slug,payload_hash&" + lookup,
+    );
+    if (created) {
+      return !updating && created.payload_hash === payload_hash
+        ? receipt(created)
+        : reply({}, 409);
+    }
+    const target = await resolve(content.slug);
+    if (!target || target.available === updating || body.url !== target.url) {
+      return reply({}, 409);
+    }
+    if (updating) {
+      if (target.version !== body.expectedVersion) return reply({}, 409);
+      const { title, slug, markdown, description, seo_title } = content;
+      const record = {
+        title,
+        slug,
+        markdown,
+        description,
+        seo_title,
+        request_id: id,
+        payload_hash,
+        revision: target.revision + 1,
+        base_version: target.version,
+        bundled: target.url === address(slug, true),
+      };
+      const saved = await store("revisions", JSON.stringify(record));
+      if (saved.ok) return receipt(record, 201);
+      const [retry] = await changes(
+        "revisions?select=request_id,slug,bundled,payload_hash&" + lookup,
+      );
+      return retry?.payload_hash === payload_hash
+        ? receipt(retry)
+        : reply({}, 409);
+    }
     const record = { ...content, payload_hash, request_id: id };
     const saved = await store("articles", JSON.stringify(record));
     if (saved.ok) return receipt(record, 201);

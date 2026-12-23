@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { getPostBySlug } from "@/lib/blog";
+import { guidePost } from "@/lib/blog/revisions";
 
 export const size = {
   width: 1200,
@@ -13,7 +13,7 @@ export async function generateImageMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await guidePost(slug);
   return [
     {
       id: slug,
@@ -30,7 +30,7 @@ export default async function OGImage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await guidePost(slug);
 
   const title = post?.title ?? "CalorieCue Blog";
   const tags = post?.tags ?? [];

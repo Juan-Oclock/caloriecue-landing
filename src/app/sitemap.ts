@@ -1,6 +1,6 @@
-import { studioPosts } from "@/lib/blog/studio";
+import { publishedPosts } from "@/lib/blog/revisions";
 import { MetadataRoute } from "next";
-import { getAllPosts } from "@/lib/blog";
+
 
 const SITE_URL = "https://caloriecue.app";
 const STATIC_LAST_MODIFIED = {
@@ -13,7 +13,7 @@ const STATIC_LAST_MODIFIED = {
 
 export const revalidate = 60;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = [...await studioPosts(), ...getAllPosts()];
+  const posts = (await publishedPosts());
 
   const blogEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,

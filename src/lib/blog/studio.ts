@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import { getPostBySlug } from "./index";
 import type { BlogPostMeta } from "./types";
 
 const api =
@@ -11,6 +12,7 @@ type Summary = {
   published_at: string;
 };
 type Post = Summary & {
+  modified_at?: string;
   markdown: string;
   seo_title: string;
   images: { index: number; role: string; alt: string }[];
@@ -43,7 +45,7 @@ export async function studioPosts(): Promise<BlogPostMeta[]> {
 }
 
 export const studioPost = cache(async (slug: string): Promise<Post | null> => {
-  if (!validSlug(slug)) return null;
+  if (!validSlug(slug) || getPostBySlug(slug)) return null;
   const response = await fetch(api + "?public=article&slug=" + slug, {
     cache: "no-store",
     signal: AbortSignal.timeout(10000),

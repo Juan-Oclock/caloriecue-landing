@@ -1,3 +1,4 @@
+import StudioMarkdown from "@/components/blog/StudioMarkdown";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.description,
       url,
       publishedTime: post.published_at,
+      modifiedTime: post.modified_at ?? post.published_at,
       images: cover
         ? [{ url: studioImage(slug, cover.index), alt: cover.alt }]
         : undefined,
@@ -64,8 +66,11 @@ export default async function Article({ params }: Props) {
           })}
         </time>
         {media("cover")}
-        <div className="mt-8 text-lg leading-8">
-          {post.markdown.split(/\r?\n/).map((s) => s.trim()).filter(Boolean)
+        {post.modified_at && <time className="block text-sm" dateTime={post.modified_at}>
+          Updated {post.modified_at.slice(0,10)}
+        </time>}
+        <div className={post.modified_at ? "mt-8 prose-custom" : "mt-8 text-lg leading-8"}>
+          {post.modified_at ? <StudioMarkdown text={post.markdown} /> : post.markdown.split(/\r?\n/).map((s) => s.trim()).filter(Boolean)
             .map((line, i) =>
               line.startsWith("## ")
                 ? (
