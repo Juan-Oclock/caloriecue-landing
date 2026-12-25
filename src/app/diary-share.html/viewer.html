@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="diary-api" content="__DIARY_API__">
+<meta name="diary-site" content="__DIARY_SITE__">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src __DIARY_API__; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CalorieCue - Shared Diary</title>
 <style>
@@ -44,7 +49,7 @@ header h1 { font-size: 1.15rem; font-weight: 600; color: #444; margin-top: 4px; 
   display: flex; justify-content: space-between; align-items: baseline;
   padding: 3px 0; font-size: 0.9rem;
 }
-.item-name { flex: 1; margin-right: 8px; }
+.item-name { overflow-wrap: anywhere; flex: 1; margin-right: 8px; }
 .item-cals { font-weight: 500; white-space: nowrap; color: #555; }
 .brand { color: #aaa; font-size: 0.82rem; }
 .servings { color: #999; font-size: 0.82rem; }
@@ -93,6 +98,7 @@ footer a:hover { text-decoration: underline; }
 }
 .pill-bar::-webkit-scrollbar { display: none; }
 .pill {
+  border: none; font: inherit; min-height: 44px; min-width: 44px;
   flex-shrink: 0; display: flex; flex-direction: column; align-items: center;
   padding: 6px 10px; border-radius: 10px; background: #f0f0f0;
   cursor: pointer; min-width: 44px; border: 2px solid transparent;
@@ -135,7 +141,7 @@ footer a:hover { text-decoration: underline; }
   <div class="logo">CalorieCue</div>
   <h1 id="title">Loading diary&hellip;</h1>
 </header>
-<div id="content-area">
+<div id="content-area" aria-live="polite" aria-busy="true">
   <div class="summary-banner">
     <div class="summary-label"><span class="skeleton-line" style="width:100px;height:12px"></span></div>
     <div class="summary-hero">
@@ -176,244 +182,8 @@ footer a:hover { text-decoration: underline; }
   <div id="error-msg"></div>
 </div>
 <footer>
-  Powered by <a href="https://apps.apple.com/app/caloriecue" target="_blank" rel="noopener">CalorieCue</a>
+  Powered by <a href="https://apps.apple.com/app/caloriecue" target="_blank" rel="noopener noreferrer">CalorieCue</a>
 </footer>
-<script>
-(function() {
-  var params = new URLSearchParams(window.location.search);
-  var token = params.get("token");
-  if (!token) {
-    document.getElementById("content-area").innerHTML = '<p class="error-msg">Missing token. This link appears to be incomplete.</p>';
-    document.getElementById("title").textContent = "Error";
-    return;
-  }
-
-  var slowTimer = setTimeout(function() {
-    document.getElementById("slow-msg").style.display = "block";
-  }, 3000);
-
-  var apiBase = "https://bxhgpvkkeyguovvyqsft.supabase.co";
-  var apiUrl = apiBase + "/functions/v1/view-diary-share?token=" + encodeURIComponent(token);
-
-  fetch(apiUrl, { headers: { "Accept": "application/json" } })
-    .then(function(r) {
-      if (!r.ok) {
-        return r.json().catch(function() { return {}; }).then(function(err) {
-          throw new Error(err.error || "Failed to load diary.");
-        });
-      }
-      return r.json();
-    })
-    .then(function(data) {
-      clearTimeout(slowTimer);
-      renderData(data);
-    })
-    .catch(function(e) {
-      clearTimeout(slowTimer);
-      document.getElementById("slow-msg").style.display = "none";
-      var el = document.getElementById("error-msg");
-      el.textContent = e.message || "Failed to load diary data. Please refresh.";
-      el.style.display = "block";
-    });
-
-  function esc(t) {
-    if (!t) return "";
-    var d = document.createElement("div");
-    d.appendChild(document.createTextNode(t));
-    return d.innerHTML;
-  }
-
-  function formatDateShort(ds) {
-    var d = new Date(ds + "T00:00:00");
-    return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
-  }
-
-  function mealLabel(t) {
-    return { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", snack: "Snack" }[t] || t;
-  }
-
-  function foodName(e) {
-    if (e.foods && e.foods.name) return e.foods.name;
-    if (e.user_foods && e.user_foods.name) return e.user_foods.name;
-    if (e.recipes && e.recipes.name) return e.recipes.name;
-    return "Unknown item";
-  }
-
-  function renderData(data) {
-    var ds = data.daily_summaries || [];
-    var entries = data.entries || [];
-    var quickAdds = data.quick_add_entries || [];
-    var daysRange = data.days_range;
-
-    document.getElementById("title").textContent = "Food Diary \u2014 Last " + daysRange + " Days";
-    document.title = "CalorieCue \u2014 Last " + daysRange + " Days";
-
-    // Summary banner
-    var totalCals = 0, totalP = 0, totalC = 0, totalF = 0;
-    for (var i = 0; i < ds.length; i++) {
-      totalCals += ds[i].calories; totalP += ds[i].protein;
-      totalC += ds[i].carbs; totalF += ds[i].fat;
-    }
-    var days = ds.length;
-    var avgCals = days ? Math.round(totalCals / days) : 0;
-    var avgP = days ? Math.round(totalP / days) : 0;
-    var avgC = days ? Math.round(totalC / days) : 0;
-    var avgF = days ? Math.round(totalF / days) : 0;
-
-    var html = '<div class="summary-banner">' +
-      '<div class="summary-label">' + daysRange + '-Day Summary</div>' +
-      '<div class="summary-hero">' +
-      '<div class="summary-stat"><span class="summary-big green">' + totalCals + '</span><span class="summary-sub">total cal</span></div>' +
-      '<div class="summary-divider"></div>' +
-      '<div class="summary-stat"><span class="summary-big">' + avgCals + '</span><span class="summary-sub">daily avg</span></div>' +
-      '</div>' +
-      '<div class="summary-macros">' +
-      '<div class="summary-macro"><span class="summary-macro-label">Protein</span><span class="summary-macro-val">' + totalP + 'g</span><span class="summary-macro-avg">~' + avgP + 'g/day</span></div>' +
-      '<div class="summary-macro"><span class="summary-macro-label">Carbs</span><span class="summary-macro-val">' + totalC + 'g</span><span class="summary-macro-avg">~' + avgC + 'g/day</span></div>' +
-      '<div class="summary-macro"><span class="summary-macro-label">Fat</span><span class="summary-macro-val">' + totalF + 'g</span><span class="summary-macro-avg">~' + avgF + 'g/day</span></div>' +
-      '</div></div>';
-
-    // Group entries by date
-    var byDate = {};
-    for (var i = 0; i < entries.length; i++) {
-      var e = entries[i];
-      if (!byDate[e.date]) byDate[e.date] = [];
-      byDate[e.date].push(e);
-    }
-    var qByDate = {};
-    for (var i = 0; i < quickAdds.length; i++) {
-      var q = quickAdds[i];
-      if (!qByDate[q.date]) qByDate[q.date] = [];
-      qByDate[q.date].push(q);
-    }
-    var summaryMap = {};
-    for (var i = 0; i < ds.length; i++) summaryMap[ds[i].date] = ds[i];
-
-    var allDatesSet = {};
-    for (var k in byDate) allDatesSet[k] = true;
-    for (var k in qByDate) allDatesSet[k] = true;
-    var allDates = Object.keys(allDatesSet).sort(function(a, b) { return b.localeCompare(a); });
-
-    if (allDates.length === 0) {
-      document.getElementById("content-area").innerHTML =
-        '<p class="empty">No diary entries found for this period.</p>';
-      return;
-    }
-
-    // Pill bar
-    var pillDates = allDates.slice().reverse();
-    var pills = "";
-    for (var i = 0; i < pillDates.length; i++) {
-      var pd = new Date(pillDates[i] + "T00:00:00");
-      var day = pd.toLocaleDateString("en-US", { weekday: "short" }).slice(0, 3);
-      var num = pd.getDate();
-      pills += '<div class="pill" data-date="' + pillDates[i] + '"><span class="pill-day">' + day + '</span><span class="pill-num">' + num + '</span></div>';
-    }
-    var fitCls = allDates.length <= 7 ? " fit" : "";
-    html += '<div class="pill-bar' + fitCls + '" id="pill-bar">' + pills + '</div>';
-
-    // Day cards
-    var mealOrder = ["breakfast", "lunch", "dinner", "snack"];
-    for (var di = 0; di < allDates.length; di++) {
-      var date = allDates[di];
-      var sm = summaryMap[date];
-      var dayEntries = byDate[date] || [];
-      var dayQA = qByDate[date] || [];
-
-      // Group by meal
-      var mealGroups = {};
-      for (var ei = 0; ei < dayEntries.length; ei++) {
-        var mt = dayEntries[ei].meal_type;
-        if (!mealGroups[mt]) mealGroups[mt] = [];
-        mealGroups[mt].push(dayEntries[ei]);
-      }
-      var sortedMeals = Object.keys(mealGroups).sort(function(a, b) {
-        var ai = mealOrder.indexOf(a); if (ai < 0) ai = 99;
-        var bi = mealOrder.indexOf(b); if (bi < 0) bi = 99;
-        return ai - bi;
-      });
-
-      var mealsHtml = "";
-      for (var mi = 0; mi < sortedMeals.length; mi++) {
-        var mt = sortedMeals[mi];
-        var items = mealGroups[mt];
-        var itemsHtml = "";
-        for (var ii = 0; ii < items.length; ii++) {
-          var item = items[ii];
-          var cals = Math.round(item.logged_calories || 0);
-          var brand = (item.foods && item.foods.brand) ? ' <span class="brand">' + esc(item.foods.brand) + '</span>' : '';
-          var srv = (item.servings && item.servings !== 1) ? ' <span class="servings">\u00d7' + item.servings + '</span>' : '';
-          itemsHtml += '<div class="item"><span class="item-name">' + esc(foodName(item)) + brand + srv + '</span><span class="item-cals">' + cals + ' cal</span></div>';
-        }
-        mealsHtml += '<div class="meal"><h3>' + mealLabel(mt) + '</h3>' + itemsHtml + '</div>';
-      }
-
-      // Quick adds
-      if (dayQA.length > 0) {
-        var qaHtml = "";
-        for (var qi = 0; qi < dayQA.length; qi++) {
-          var qe = dayQA[qi];
-          var qCals = Math.round(qe.calories || 0);
-          var qText = qe.description ? esc(qe.description) : "Quick add";
-          qaHtml += '<div class="item"><span class="item-name">' + qText + '</span><span class="item-cals">' + qCals + ' cal</span></div>';
-        }
-        mealsHtml += '<div class="meal"><h3>Quick Adds</h3>' + qaHtml + '</div>';
-      }
-
-      var c = sm ? sm.calories : 0;
-      var p = sm ? sm.protein : 0;
-      var cb = sm ? sm.carbs : 0;
-      var f = sm ? sm.fat : 0;
-
-      var openAttr = di === 0 ? " open" : "";
-      html += '<details class="card" id="day-' + date + '"' + openAttr + '>' +
-        '<summary class="card-header"><h2>' + formatDateShort(date) + '</h2>' +
-        '<div class="day-totals"><span class="total-cals">' + c + ' cal</span>' +
-        '<span class="macro"><span class="macro-label">P</span> <span class="macro-val">' + p + 'g</span></span>' +
-        '<span class="macro"><span class="macro-label">C</span> <span class="macro-val">' + cb + 'g</span></span>' +
-        '<span class="macro"><span class="macro-label">F</span> <span class="macro-val">' + f + 'g</span></span>' +
-        '</div></summary><div class="card-body">' + mealsHtml + '</div></details>';
-    }
-
-    document.getElementById("content-area").innerHTML = html;
-
-    // Wire up pill bar interactivity
-    var pillEls = document.querySelectorAll(".pill");
-    var activePill = null;
-    var first = document.querySelector('.pill[data-date="' + allDates[0] + '"]');
-    if (first) { first.className = "pill active"; activePill = first; }
-    var bar = document.getElementById("pill-bar");
-    if (bar && first) bar.scrollLeft = bar.scrollWidth;
-
-    function selectPill(pill) {
-      if (activePill) activePill.className = "pill";
-      pill.className = "pill active";
-      activePill = pill;
-      pill.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-    }
-
-    for (var i = 0; i < pillEls.length; i++) {
-      pillEls[i].addEventListener("click", function() {
-        var date = this.getAttribute("data-date");
-        var card = document.getElementById("day-" + date);
-        if (!card) return;
-        selectPill(this);
-        card.setAttribute("open", "");
-        card.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-    }
-
-    var cardEls = document.querySelectorAll("details.card");
-    for (var j = 0; j < cardEls.length; j++) {
-      cardEls[j].addEventListener("toggle", function() {
-        if (!this.hasAttribute("open")) return;
-        var date = this.id.replace("day-", "");
-        var pill = document.querySelector('.pill[data-date="' + date + '"]');
-        if (pill) selectPill(pill);
-      });
-    }
-  }
-})();
-</script>
+<script src="/diary-share.js?v=299"></script>
 </body>
 </html>

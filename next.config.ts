@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
 
   // Email functions read the same PDFs produced once before next build.
   outputFileTracingIncludes: {
+    '/diary-share.html': ['./src/app/diary-share.html/viewer.html'],
     '/api/cheat-sheet-download': ['./public/downloads/caloriecue-cheat-sheet.pdf'],
     '/api/macro-cheat-sheet-download': ['./public/downloads/caloriecue-macro-tracking-cheat-sheet.pdf'],
   },
