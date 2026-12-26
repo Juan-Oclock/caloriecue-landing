@@ -2,6 +2,12 @@
   "site": "caloriecue",
   "guides": [
     {
+      "slug": "protein-chart-per-100g",
+      "title": "Protein Chart per 100g: 50 Foods Ranked by Protein (Free PDF)",
+      "published": "2026-12-26",
+      "version": "64675f02680eb1f8f8899c1c8adf824fc349b942ecdd97d51c6703e91ce88086"
+    },
+    {
       "slug": "free-printable-calorie-protein-tracker",
       "title": "Free Printable Calorie and Protein Tracker (PDF + Google Sheets)",
       "published": "2026-12-20",
@@ -161,7 +167,7 @@
       "slug": "protein-per-calorie",
       "title": "Protein Per Calorie Chart: Foods With the Best Ratio",
       "published": "2026-05-26",
-      "version": "597996b93258ccf34d936f2c15d043ac385367d0a8b9bee89d6eb5ea1aceaeab"
+      "version": "75442754f328241ad7b68164360e1981bf9c31571950208483a1b95017095e51"
     },
     {
       "slug": "calorie-tracking-on-ozempic",

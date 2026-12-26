@@ -15,6 +15,7 @@ import TrackedAppStoreLink from "@/components/TrackedAppStoreLink";
 import BlogProductExample from "./BlogProductExample";
 import ProteinPortionChart, { ProteinPortionMeals } from "./ProteinPortionChart";
 import ProteinPortionDownload from "./ProteinPortionDownload";
+import ProteinChart, { ProteinChartDownloads } from "./ProteinChart";
 
 function TrackerDownloads() {
   const button =
@@ -304,6 +305,8 @@ export function getMDXComponents(contentSlug: string): MDXComponentsType {
     ProteinPortionChart,
     ProteinPortionMeals,
     ProteinPortionDownload,
+    ProteinChart,
+    ProteinChartDownloads,
     BlogProductExample: ({ variant }: { variant?: "protein" | "free" | "macros" }) => <BlogProductExample contentSlug={contentSlug} variant={variant} />,
     ProteinSwapExplorer,
     AppStoreLink: () => <AppStoreLink contentSlug={contentSlug} />,

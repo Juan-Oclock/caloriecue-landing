@@ -6,6 +6,8 @@ import { CHEAT_SHEET_PDF_FILENAME } from "../src/lib/cheat-sheet/CheatSheetDocum
 import { MacroCheatSheetDocument, MACRO_CHEAT_SHEET_PDF_FILENAME } from "../src/lib/macro-cheat-sheet/MacroCheatSheetDocument";
 import { ProteinPortionDocument } from "../src/lib/protein-portions/ProteinPortionDocument";
 import { PORTION_PDF } from "../src/lib/protein-portions/data";
+import { ProteinChartDocument } from "../src/lib/protein-chart/ProteinChartDocument";
+import { chartFilename, sizes } from "../src/lib/protein-chart/data";
 
 async function main() {
   const directory = join(process.cwd(), "public", "downloads");
@@ -22,6 +24,7 @@ async function main() {
   for (const [filename, document] of [
     [MACRO_CHEAT_SHEET_PDF_FILENAME, <MacroCheatSheetDocument />],
     [PORTION_PDF, <ProteinPortionDocument />],
+    ...sizes.map(size => [chartFilename(size), <ProteinChartDocument key={size} size={size} />] as const),
   ] as const) {
     const buffer = await renderToBuffer(document);
     if (buffer.subarray(0, 5).toString() !== "%PDF-") {
