@@ -12,30 +12,30 @@ const PRICING = {
   monthly: {
     price: "$3.99",
     per: "/month",
-    note: "Intro offer: $2.99 for your first month",
+    note: "U.S. monthly price · Check the app for offers",
   },
   yearly: {
     price: "$19.99",
     per: "/year",
-    note: "That’s $1.67 a month · intro offer $14.99 for your first year",
+    note: "U.S. price · About $1.67 a month, billed yearly",
   },
 };
 
 const FREE_FEATURES = [
-  "3 meal scans per day",
+  "Up to 3 meal scans per day",
   "3 AI Coach messages per day",
-  "3 days of diary history",
+  "7 days of diary history",
   "Limited insights",
 ];
 
 const PREMIUM_FEATURES = [
-  "Unlimited photo scans",
-  "Unlimited barcodes",
+  "More photo scans",
+  "More barcode scans",
   "Voice logging",
   "Meal planning",
   "Full diary history",
   "Insights & analytics",
-  "AI Nutrition Coach",
+  "More AI Coach messages",
   "Achievements",
 ];
 
@@ -53,7 +53,11 @@ export default function PricingSection() {
             Start free. Upgrade when it earns it.
           </h2>
           <p className="text-base text-muted-foreground">
-            Every premium plan includes a 7-day free trial.
+            Eligible users may get a 7-day Premium trial. Check the app for local prices and offers.
+          </p>
+          <p className="text-sm text-muted-foreground">
+            In 2.9.9, AI features, new trials and purchases require Apple confirmation of age 18+,
+            a supported region and a compatible device with iOS or iPadOS 26.2 or later.
           </p>
         </FadeInCSS>
 
@@ -153,7 +157,7 @@ export default function PricingSection() {
               location="pricing"
               className="flex h-12 items-center justify-center rounded-xl bg-primary-dark font-bold text-white transition-colors hover:bg-primary-700"
             >
-              Start 7-day free trial
+              View on the App Store
             </TrackedAppStoreLink>
 
             <ul className="grid grid-cols-1 gap-2.5 text-[15px] text-white/85 sm:grid-cols-2">

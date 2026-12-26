@@ -27,7 +27,7 @@ export default function TermsOfService() {
       <main className="pt-28 pb-16 px-4">
         <article className="max-w-3xl mx-auto prose-custom">
           <h1>Terms of Service</h1>
-          <p className="text-muted-foreground mb-8">Last updated: January 18, 2026</p>
+          <p className="text-muted-foreground mb-8">Last updated December 26, 2026</p>
 
           <section>
             <h2>1. Acceptance of Terms</h2>
@@ -65,6 +65,18 @@ export default function TermsOfService() {
               your email address or through third-party authentication services (Google, Apple).
             </p>
 
+            <p>
+              In version 2.9.9, new account setup is for adults aged 18 and older. Returning users
+              who completed setup can still sign in, log meals manually, view Diary and manage their
+              accounts if they decline Apple age verification or Apple cannot confirm their age.
+            </p>
+            <p>
+              AI features, new trials and purchases in 2.9.9 require an eligible account, a supported
+              App Store and connection region, internet access and a compatible device running iOS or
+              iPadOS 26.2 or later. Apple must confirm an age range of 18 or older. You choose separately
+              whether to share data with Google Gemini. See our <a href="/privacy">Privacy Policy</a>.
+            </p>
+
             <h3>3.2 Account Responsibilities</h3>
             <ul>
               <li>You are responsible for maintaining the confidentiality of your account credentials.</li>
@@ -79,34 +91,26 @@ export default function TermsOfService() {
 
             <h3>4.1 Free Trial</h3>
             <p>
-              New users receive a 7-day free trial with full access to all premium features.
-              No payment is required during the trial period.
+              Eligible users may be offered a 7-day in-app Premium trial. If you start this trial
+              without confirming an App Store subscription, it ends automatically without a charge.
+              An App Store trial is part of a subscription and renews at the displayed price unless canceled.
             </p>
 
             <h3>4.2 Premium Subscription</h3>
-            <p>CalorieCue Premium is available at the following prices:</p>
-            <ul>
-              <li><strong>Monthly Plan:</strong> $3.99/month</li>
-              <li><strong>Yearly Plan:</strong> $19.99/year</li>
-            </ul>
+            <p>
+              Premium is available monthly or yearly. Check the App Store confirmation screen for
+              your local price, billing period, trial dates and renewal terms before confirming.
+            </p>
 
             <h3>4.3 Introductory Offer</h3>
             <p>
-              After your 7-day free trial ends, you may be eligible for a limited-time introductory offer
-              available for 72 hours:
-            </p>
-            <ul>
-              <li><strong>Monthly Plan:</strong> $2.99 for the first month, then $3.99/month</li>
-              <li><strong>Yearly Plan:</strong> $14.99 for the first year, then $19.99/year</li>
-            </ul>
-            <p className="mt-2">
-              Introductory pricing is available to new subscribers only and must be redeemed within
-              72 hours of your free trial ending.
+              Introductory offers depend on eligibility and availability. If you qualify, the
+              purchase screen shows the offer period, introductory price and regular renewal price.
             </p>
 
             <h3>4.4 Billing &amp; Renewal</h3>
             <ul>
-              <li>Payment will be charged to your Apple ID account at confirmation of purchase</li>
+              <li>Apple charges your account when you confirm a purchase or when an App Store free trial ends</li>
               <li>Subscriptions automatically renew unless canceled at least 24 hours before the end of the current period</li>
               <li>Your account will be charged for renewal within 24 hours prior to the end of the current period</li>
             </ul>
@@ -121,18 +125,16 @@ export default function TermsOfService() {
               <li>Choose &quot;Cancel Subscription&quot; or modify your plan</li>
             </ol>
 
+            <p>
+              Deleting your account or losing access to AI does not cancel an Apple subscription.
+              To avoid renewal, cancel at least 24 hours before an App Store trial or billing period ends.
+            </p>
+
             <h3>4.6 Premium Features</h3>
-            <p>The following features require an active Premium subscription:</p>
-            <ul>
-              <li>Unlimited barcode scans</li>
-              <li>Unlimited photo scanning</li>
-              <li>Voice food logging</li>
-              <li>Meal planning</li>
-              <li>Full diary history</li>
-              <li>Insights &amp; Analytics</li>
-              <li>AI Nutrition Coach</li>
-              <li>Achievements</li>
-            </ul>
+            <p>
+              Premium includes higher scan and AI Coach limits, voice logging, more saved meals
+              and full Diary history. Premium does not override AI eligibility or sharing choices.
+            </p>
 
             <h3>4.7 Refunds</h3>
             <p>

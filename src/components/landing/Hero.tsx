@@ -137,7 +137,7 @@ export function Hero({ selectedGoal, onGoalSelect, stats }: HeroProps) {
           </div>
 
           <p className="text-[13px] text-subtle">
-            Free to start · 3 photo scans a day · No card required
+            Free to start · AI scans depend on eligibility
           </p>
         </div>
 

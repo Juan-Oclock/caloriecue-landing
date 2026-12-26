@@ -27,7 +27,7 @@ export default function PrivacyPolicy() {
       <main className="pt-28 pb-16 px-4">
         <article className="max-w-3xl mx-auto prose-custom">
           <h1>Privacy Policy</h1>
-          <p className="text-muted-foreground mb-8">Last updated December 25, 2026</p>
+          <p className="text-muted-foreground mb-8">Last updated December 26, 2026</p>
 
           <section>
             <h2>1. Introduction</h2>
@@ -235,8 +235,9 @@ export default function PrivacyPolicy() {
             <h2>8. Your Rights and Choices</h2>
             <p>
               In 2.9.9, open Data &amp; Privacy under Profile → Settings for Export Data and Delete Account.
-              If tracking is unavailable, use Account access. Deleting your account or losing access to
-              tracking does not cancel an Apple subscription. Manage it separately with Apple.
+              During setup, use Account access. If you decline Apple verification, you can still log
+              meals manually. Deleting your account or losing access to AI does not cancel an Apple
+              subscription. Manage it separately with Apple.
             </p>
             <p>You have the right to:</p>
             <ul>
@@ -269,8 +270,9 @@ export default function PrivacyPolicy() {
             <h2>10. Children&apos;s Privacy</h2>
             <p>
               Tracking and AI in version 2.9.9 are intended for adults aged 18 and older.
-              Without confirmed eligibility, existing users retain access to their account controls,
-              Diary history and exports. Earlier versions may have accepted ages 13–17.
+              Existing users who have completed setup can open Home, use Diary and export records
+              without an Apple age check. AI features, new trials and purchases require eligibility.
+              Earlier versions may have accepted ages 13–17.
               CalorieCue is not intended for children under 13 years of age. We do not knowingly collect
               personal information from children under 13. If we discover that we have collected personal
               information from a child under 13, we will delete it immediately.

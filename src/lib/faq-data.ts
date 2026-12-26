@@ -15,12 +15,12 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: "How accurate is the AI calorie estimation?",
     answer:
-      "Our AI recognizes foods and estimates their nutrition with high accuracy, and it keeps getting better. If a result ever looks off, just re-analyze the photo or adjust the portions in a tap. For packaged foods, our barcode scanner pulls exact nutrition data from verified databases.",
+      "Photo scans estimate foods and portions. Hidden ingredients, sauces and serving sizes can change the result. Review the estimate and adjust it before saving.",
   },
   {
     question: "Is CalorieCue really free?",
     answer:
-      "Yes! The free tier includes 3 meal scans per day plus 3 AI Coach messages per day. For unlimited scans and all features, CalorieCue Premium is $3.99/month (or $19.99/year) with a 7-day free trial.",
+      "Yes. You can log meals for free. Eligible users can make up to 3 photo scans and send up to 3 AI Coach messages per day on the free plan. Check the app for local Premium prices and any 7-day trial offer. In 2.9.9, AI, new trials and purchases require Apple to confirm you’re 18 or older, a supported region and a compatible device running iOS or iPadOS 26.2 or later.",
   },
   {
     question: "What types of food can CalorieCue recognize?",
@@ -55,7 +55,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: "Is my data private and secure?",
     answer:
-      "Absolutely. We never sell your data or show ads. Apple Health data stays on your device. Your meal photos are processed securely and are not used to train AI models. Read our full privacy policy for details.",
+      "We don’t sell your data. You control Apple Health permissions. Some imported records, including weight, can sync to your CalorieCue account. In 2.9.9, live scans require consent to send the photo to Google Gemini. See our privacy policy for details.",
   },
   {
     question: "Does CalorieCue work offline?",

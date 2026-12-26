@@ -4,65 +4,26 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Navigation, Footer } from "@/components";
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "How do I track my meals?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: 'You can track meals by tapping the "+" button, then either search for foods in our database, scan a barcode, or take a photo for AI analysis. You can also use natural language to describe your meal.',
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How accurate is the AI meal analysis?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Our AI provides estimates based on visual analysis. While it's generally accurate for common foods, we recommend verifying portion sizes and adjusting if needed. The AI improves over time with more data.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How do I delete my account?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Go to Profile → Settings → Delete Account. This will permanently remove your account and all associated data. You can also email us at privacy@caloriecue.app to request account deletion.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is my data secure?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes! We use industry-standard encryption and secure cloud infrastructure to protect your data. We never sell your personal information. See our Privacy Policy for more details.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How do I change my goals?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Go to Profile → Goals to update your calorie target, macro goals, and weight objectives. Your daily recommendations will automatically adjust based on your new settings.",
-      },
-    },
-  ],
-};
-
 const faqs = [
+  {
+    question: "Can I still log meals if Apple cannot confirm my age?",
+    answer: "Yes. In 2.9.9, returning users who completed setup can open Home and Diary and log manually without age verification. AI features, new trials and purchases require Apple confirmation of age 18+, a supported region and a compatible device running iOS or iPadOS 26.2 or later. For scans, you also choose whether to share a photo with Google Gemini.",
+  },
+  {
+    question: "Will I be charged after a trial?",
+    answer: "An in-app trial without an App Store subscription ends automatically. An App Store trial renews at the displayed price unless canceled. To avoid renewal, go to Settings → your name → Subscriptions → CalorieCue and cancel at least 24 hours before the trial ends. Losing access to AI or deleting an account does not cancel a subscription.",
+  },
   {
     question: "How do I track my meals?",
     answer: "You can track meals by tapping the \"+\" button, then either search for foods in our database, scan a barcode, or take a photo for AI analysis. You can also use natural language to describe your meal.",
   },
   {
     question: "How accurate is the AI meal analysis?",
-    answer: "Our AI provides estimates based on visual analysis. While it's generally accurate for common foods, we recommend verifying portion sizes and adjusting if needed. The AI improves over time with more data.",
+    answer: "Our AI provides estimates based on visual analysis. While it's generally accurate for common foods, we recommend verifying portion sizes and adjusting if needed.",
   },
   {
     question: "How do I delete my account?",
-    answer: "Go to Profile → Settings → Delete Account. This will permanently remove your account and all associated data. You can also email us at privacy@caloriecue.app to request account deletion.",
+    answer: "In 2.9.9, open Profile → Settings → Data & Privacy → Delete Account. During setup, use Account access. You can export your records first. For help, email support@caloriecue.app.",
   },
   {
     question: "Is my data secure?",
@@ -73,6 +34,16 @@ const faqs = [
     answer: "Go to Profile → Goals to update your calorie target, macro goals, and weight objectives. Your daily recommendations will automatically adjust based on your new settings.",
   },
 ];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(({question, answer}) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
 
 function FAQItem({ question, answer }: { question: string; answer: string }) {
   const [isOpen, setIsOpen] = useState(false);

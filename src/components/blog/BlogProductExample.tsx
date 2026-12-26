@@ -34,20 +34,20 @@ export default function BlogProductExample({ contentSlug, variant = "protein" }:
         </h3>
         {variant === "free" ? (
           <>
-            <p className="text-[16px] leading-relaxed text-[#3C342F]">The ongoing free tier includes 3 photo meal scans and 3 AI Coach messages per day. You can try photo logging without starting a paid subscription.</p>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#3C342F]">Premium adds unlimited photo and barcode scans, voice logging, and full diary history. A Premium trial is separate from the free tier; check eligibility, renewal terms, and your local price before subscribing.</p>
+            <p className="text-[16px] leading-relaxed text-[#3C342F]">Eligible users can try up to 3 photo meal scans and 3 AI Coach messages per day for free.</p>
+            <p className="mt-3 text-[16px] leading-relaxed text-[#3C342F]">Premium offers more photo and barcode scans, voice logging and full Diary history. Check eligibility, renewal terms and local prices before subscribing.</p>
           </>
         ) : variant === "macros" ? (
           <>
             <p className="text-[16px] leading-relaxed text-[#3C342F]">The calculator checks known macros. At lunch, you may have a mixed plate with no label to enter. CalorieCue can use a meal photo to suggest a calorie and macro estimate.</p>
             <p className="mt-3 text-[16px] leading-relaxed text-[#3C342F]">Review the foods and portions, add any hidden oil or sauce, then save the corrected meal to your daily totals. The app screen shows where those logged calories and macros appear. A photo estimate is a starting point, not a precise measurement.</p>
-            <p className="mt-3 text-sm text-muted-foreground">Try 3 free photo scans per day. Premium is optional.</p>
+            <p className="mt-3 text-sm text-muted-foreground">Eligible users get up to 3 free photo scans per day. Premium is optional.</p>
           </>
         ) : (
           <>
             <p className="text-[16px] leading-relaxed text-[#3C342F]">Picked chicken from the chart? Your lunch may also include rice, vegetables, and dressing. Try a photo of the complete plate in CalorieCue, then check the suggested foods and portions before saving.</p>
             <p className="mt-3 text-[16px] leading-relaxed text-[#3C342F]">Add any oil or sauce the photo missed. Your saved meal contributes to the calorie and protein totals shown on the daily dashboard. Use those totals to review the whole meal; foods with less protein can still contribute.</p>
-            <p className="mt-3 text-sm text-muted-foreground">Start with 3 free photo scans per day. Premium is optional.</p>
+            <p className="mt-3 text-sm text-muted-foreground">Eligible users get up to 3 free photo scans per day. Premium is optional.</p>
           </>
         )}
         <Suspense fallback={null}><Download contentSlug={contentSlug} variant={variant} /></Suspense>
