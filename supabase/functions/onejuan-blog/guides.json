@@ -2,6 +2,12 @@
   "site": "caloriecue",
   "guides": [
     {
+      "slug": "new-years-fitness-goals",
+      "title": "Make 2027 the Year You Finally Get in Shape",
+      "published": "2026-12-31",
+      "version": "4861abfa1a94ffb05e67d86eb109744b00d7fe8fc725f533bc77ac489303a966"
+    },
+    {
       "slug": "protein-chart-per-100g",
       "title": "Protein Chart per 100g: 50 Foods Ranked by Protein (Free PDF)",
       "published": "2026-12-26",
