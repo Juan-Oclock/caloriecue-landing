@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import config from "../../../next.config";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import { articleBody, visibleFaqs } from "@/lib/blog/article-body";
+import { guideSearchTitle } from "@/lib/blog/search-title";
 import sitemap from "@/app/sitemap";
 
 vi.mock("@/lib/blog/revisions", () => ({
@@ -9,6 +10,25 @@ vi.mock("@/lib/blog/revisions", () => ({
 }));
 
 describe("Search Console regressions", () => {
+  it("keeps each search title distinct and below Bing's limit including the brand", () => {
+    const titles = new Set<string>();
+    for (const guide of getAllPosts()) {
+      const title = guideSearchTitle(guide) + " | CalorieCue";
+      expect(Array.from(title).length, guide.slug).toBeLessThan(70);
+      expect(titles.has(title), guide.slug).toBe(false);
+      titles.add(title);
+    }
+  });
+
+  it("preserves editorial updates and gives the drinks guide one page heading", () => {
+    const guide = getPostBySlug("what-to-drink-to-lose-weight")!;
+    const current = guideSearchTitle(guide);
+    expect(current).toContain("What to Drink to Lose Weight");
+    expect(articleBody(guide.content, guide.title)).not.toMatch(/^#\s/m);
+    expect(guideSearchTitle({ ...guide, metaTitle: "Choosing Drinks" })).toBe("Choosing Drinks");
+    expect(guideSearchTitle({ ...guide, revised: true, metaTitle: guide.title })).toBe(guide.title);
+  });
+
   it("redirects only the four truncated paths directly to published guides", async () => {
     const redirects = await config.redirects!();
     const urls = (await sitemap()).map(entry => entry.url);

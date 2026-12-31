@@ -10,6 +10,7 @@ import { TableOfContents, ShareButtons, RelatedPosts, NewsletterSection, BlogTld
 import TrackedAppStoreLink from "@/components/TrackedAppStoreLink";
 import { AppleLogo } from "@/components/AppStoreButton";
 import { guidePost } from "@/lib/blog/revisions";
+import { guideSearchTitle } from "@/lib/blog/search-title";
 import { articleBody, visibleFaqs } from "@/lib/blog/article-body";
 import StudioMarkdown from "@/components/blog/StudioMarkdown";
 import { getAllPosts, extractHeadings, GOAL_TAGS } from "@/lib/blog";
@@ -47,7 +48,7 @@ export async function generateMetadata({
   if (!post) return {};
 
   return {
-    title: post.metaTitle ?? post.title,
+    title: guideSearchTitle(post),
     description: post.description,
     alternates: {
       canonical: `https://caloriecue.app/blog/${post.slug}`,
@@ -355,7 +356,7 @@ export default async function BlogPostPage({
             >
               <Image
                 src="/app-icons/80.png"
-                alt=""
+                alt="CalorieCue"
                 width={40}
                 height={40}
                 className="rounded-[11px]"

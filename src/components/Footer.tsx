@@ -44,10 +44,10 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr] gap-8 lg:gap-10">
           {/* Brand */}
           <div className="flex flex-col gap-4 min-w-0 sm:col-span-2 lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2.5 text-foreground w-fit">
+            <Link href="/" aria-label="CalorieCue home" className="flex items-center gap-2.5 text-foreground w-fit">
               <Image
                 src="/app-icons/80.png"
-                alt=""
+                alt="CalorieCue app icon"
                 width={30}
                 height={30}
                 className="rounded-lg"

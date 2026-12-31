@@ -33,6 +33,13 @@ const proof = await get("/" + proofs[0]);
 assert.match(proof.headers.get("content-type") ?? "", /^text\/plain/i);
 assert.match(proof.headers.get("x-robots-tag") ?? "", /noindex/i);
 assert.equal(await proof.text(), proofs[0].slice(0, -4));
+const chartPath = "/blog/calories-per-100-calories.svg";
+const chart = await get(chartPath);
+assert.match(chart.headers.get("content-type") ?? "", /^image\/svg\+xml/i);
+assert.match(chart.headers.get("x-robots-tag") ?? "", /^bingbot: noindex$/i);
+const svg = new JSDOM(await chart.text(), { contentType: "image/svg+xml" });
+for (const tag of ["title", "desc"]) assert(svg.window.document.querySelector(tag)?.textContent.trim());
+svg.window.close();
 const sitemap = await get("/sitemap.xml");
 assert.match(sitemap.headers.get("content-type") ?? "", /xml/);
 const xml = new JSDOM(await sitemap.text(), { contentType: "application/xml" });
@@ -44,6 +51,7 @@ for (const loc of xml.window.document.querySelectorAll("urlset > url > loc")) {
   pages.set(url.pathname, null);
 }
 xml.window.close();
+assert(!pages.has(chartPath));
 for (const path of ["/", "/blog", "/tdee-calculator", ...redirects.values()]) {
   assert(pages.has(path), "Missing from sitemap: " + path);
 }
@@ -57,9 +65,21 @@ for (const path of pages.keys()) {
     assert(!/noindex/i.test(meta.content), path + " disallows indexing");
   }
   assert(doc.title && !titles.has(doc.title), "Missing or duplicate title on " + path);
+  assert(Array.from(doc.title).length < 70, "Long title on " + path + ": " + doc.title);
+  assert.equal(doc.head.querySelectorAll("title").length, 1, path);
   titles.add(doc.title);
-  assert(doc.querySelector('meta[name="description"]')?.content?.trim(), "Missing description on " + path);
+  const descriptions = doc.head.querySelectorAll('meta[name="description"]');
+  assert(descriptions.length === 1 && descriptions[0].content.trim(), "Missing or duplicate description on " + path);
   assert.equal(doc.querySelectorAll("h1").length, 1, "Expected one H1 on " + path);
+  assert(doc.body.querySelector("h1")?.textContent.trim(), "Missing headline on " + path);
+  for (const img of doc.images) {
+    assert(img.hasAttribute("alt"), "Missing alt on " + path);
+    if (path === "/") assert(img.alt.trim(), "Unlabeled home image " + img.src);
+  }
+  if (path === "/blog/calories-per-gram") {
+    assert([...doc.images].some(img => decodeURIComponent(img.src).includes(chartPath) && img.alt.trim()),
+      "The embedded nutrient chart needs an accessible label");
+  }
   assert.deepEqual([...doc.querySelectorAll('link[rel="canonical"]')].map(a => a.href), [site + path], path);
   const schema = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(s => JSON.parse(s.textContent));
   if (path === "/") assert(schema.some(s => s["@type"] === "SoftwareApplication" && s.name === "CalorieCue"));

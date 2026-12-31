@@ -57,12 +57,8 @@ export default function BlogPostCardEditorial({
                 className="flex h-full items-center justify-center bg-peach"
                 aria-hidden="true"
               >
-                <Image
-                  src="/app-icons/120.png"
-                  alt=""
-                  width={56}
-                  height={56}
-                  className="rounded-2xl opacity-80 shadow-soft"
+                <span
+                  className="h-14 w-14 rounded-2xl bg-[url('/app-icons/120.png')] bg-cover opacity-80 shadow-soft"
                 />
               </div>
             )}

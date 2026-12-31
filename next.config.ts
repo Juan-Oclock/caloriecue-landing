@@ -87,6 +87,12 @@ const nextConfig: NextConfig = {
 
     return [
       {
+        // Bing reported this embedded SVG as a standalone HTML document.
+        // Keep the chart fetchable and leave other images and crawlers alone.
+        source: '/blog/calories-per-100-calories.svg',
+        headers: [{ key: 'X-Robots-Tag', value: 'bingbot: noindex' }],
+      },
+      {
         // Search engines must be able to fetch the IndexNow proof.
         source: '/2054a941e3ac9229ddf5e13ddd22b5e1.txt',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],

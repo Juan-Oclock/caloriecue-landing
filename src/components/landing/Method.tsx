@@ -92,7 +92,7 @@ export function Method() {
           >
             <Image
               src="/calorie-target-meal.webp"
-              alt=""
+              alt="Salmon, broccoli, tomatoes and grains in a bowl beside a food diary"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover object-[62%_50%]"
