@@ -1,7 +1,7 @@
 import { Navigation, Footer } from "@/components";
 
 export const metadata = {
-  title: "Terms of Service - CalorieCue",
+  title: "Terms of Service",
   description: "CalorieCue Terms of Service - Terms and conditions for using our app.",
   alternates: {
     canonical: "https://caloriecue.app/terms",

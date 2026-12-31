@@ -81,6 +81,9 @@ describe("blog App Store measurement", () => {
       "href",
       expect.stringContaining("utm_content=protein-per-calorie"),
     );
+    const params = new URL(link.getAttribute("href")!).searchParams;
+    expect(params.get("ct")).toBe("blog-protein-v1");
+    expect(params.get("utm_campaign")).toBe("blog_conversion_v1");
 
     fireEvent.click(link);
 

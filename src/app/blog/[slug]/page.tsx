@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import remarkUnwrapImages from "remark-unwrap-images";
@@ -10,11 +10,11 @@ import { TableOfContents, ShareButtons, RelatedPosts, NewsletterSection, BlogTld
 import TrackedAppStoreLink from "@/components/TrackedAppStoreLink";
 import { AppleLogo } from "@/components/AppStoreButton";
 import { guidePost } from "@/lib/blog/revisions";
+import { articleBody, visibleFaqs } from "@/lib/blog/article-body";
 import StudioMarkdown from "@/components/blog/StudioMarkdown";
 import { getAllPosts, extractHeadings, GOAL_TAGS } from "@/lib/blog";
 import { getTagMeta, primaryTag } from "@/lib/blog/tag-meta";
-
-const APP_STORE_URL = "https://apps.apple.com/us/app/caloriecue-calorie-counter/id6757112503";
+import { blogCampaignUrl } from "@/lib/blog/app-store-campaigns";
 
 /** Goal tags have their own listing pages; every other tag falls back to the Guides index. */
 function tagHref(tag: string): string {
@@ -64,8 +64,6 @@ export async function generateMetadata({
       images: [
         {
           url: post.coverImage ?? `/blog/${post.slug}/opengraph-image`,
-          width: 1200,
-          height: 630,
           alt: post.coverImageAlt ?? post.title,
         },
       ],
@@ -93,10 +91,11 @@ export default async function BlogPostPage({
   const post = await guidePost(slug);
   if (!post) notFound();
 
-  const headings = extractHeadings(post.content);
+  const body = articleBody(post.content, post.title);
+  const headings = extractHeadings(body);
 
-  const { content } = post.revised ? { content: <StudioMarkdown text={post.content} /> } : await compileMDX({
-    source: post.content,
+  const { content } = post.revised ? { content: <StudioMarkdown text={body} /> } : await compileMDX({
+    source: body,
     components: getMDXComponents(post.slug),
     options: { mdxOptions: { remarkPlugins: [remarkGfm, remarkUnwrapImages] } },
   });
@@ -110,11 +109,12 @@ export default async function BlogPostPage({
     dateModified: post.dateModified ?? post.date,
     inLanguage: "en-US",
     author: {
-      "@type": "Person",
+      "@type": post.author === "CalorieCue Team" ? "Organization" : "Person",
       name: post.author,
     },
     publisher: {
       "@type": "Organization",
+      "@id": "https://caloriecue.app/#organization",
       name: "CalorieCue",
       logo: {
         "@type": "ImageObject",
@@ -130,18 +130,16 @@ export default async function BlogPostPage({
       url: post.coverImage
         ? `https://caloriecue.app${post.coverImage}`
         : `https://caloriecue.app/blog/${post.slug}/opengraph-image`,
-      width: 1200,
-      height: 630,
     },
     keywords: post.tags.join(", "),
-    wordCount: post.content.trim().split(/\s+/).length,
   };
 
-  const faqJsonLd = post.faq?.length
+  const faq = visibleFaqs(body, post.faq);
+  const faqJsonLd = faq.length
     ? {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: post.faq.map((item) => ({
+        mainEntity: faq.map((item) => ({
           "@type": "Question",
           name: item.question,
           acceptedAnswer: {
@@ -243,28 +241,28 @@ export default async function BlogPostPage({
           {/* Hero image */}
           <div className="relative h-[clamp(240px,38vw,520px)] overflow-hidden rounded-[28px] bg-foreground shadow-[0_30px_70px_rgba(35,29,26,0.18)]">
             {post.coverImage ? (
-              <>
+              <picture>
+                {post.coverImageMobile && (
+                  <source
+                    media="(max-width: 767px)"
+                    sizes="calc(100vw - 40px)"
+                    srcSet={getImageProps({
+                      src: post.coverImageMobile, alt: "", fill: true,
+                      sizes: "calc(100vw - 40px)", quality: 85,
+                    }).props.srcSet}
+                  />
+                )}
                 <Image
                   src={post.coverImage}
                   alt={post.coverImageAlt ?? post.title}
                   fill
-                  priority
-                  sizes="(max-width: 1200px) 100vw, 1120px"
+                  loading="eager"
+                  fetchPriority="high"
+                  sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1216px) calc(100vw - 64px), 1152px"
                   quality={85}
-                  className={`object-cover ${post.coverImageMobile ? "hidden md:block" : ""} ${imagePosition}`}
+                  className={`object-cover ${imagePosition}`}
                 />
-                {post.coverImageMobile && (
-                  <Image
-                    src={post.coverImageMobile}
-                    alt={post.coverImageAlt ?? post.title}
-                    fill
-                    priority
-                    sizes="100vw"
-                    quality={85}
-                    className={`object-cover md:hidden ${imagePosition}`}
-                  />
-                )}
-              </>
+              </picture>
             ) : (
               <div className="absolute inset-0 bg-peach" aria-hidden="true" />
             )}
@@ -301,7 +299,9 @@ export default async function BlogPostPage({
                 <span className="flex flex-col gap-0.5">
                   <span className="text-[15px] font-bold">{post.author}</span>
                   <span className="text-[13px] text-white/80">
-                    {post.revised && <span>Updated {formatArticleDate(post.dateModified ?? post.date)} · Published </span>}
+                    {post.dateModified && post.dateModified !== post.date && (
+                      <span>Updated <time dateTime={post.dateModified}>{formatArticleDate(post.dateModified)}</time> · Published </span>
+                    )}
                     <time dateTime={post.date}>{formatArticleDate(post.date)}</time> ·{" "}
                     {post.readingTime} min read
                   </span>
@@ -346,7 +346,7 @@ export default async function BlogPostPage({
             <TableOfContents headings={headings} variant="desktop" />
 
             <TrackedAppStoreLink
-              href={APP_STORE_URL}
+              href={blogCampaignUrl(post.slug, "sidebar")}
               target="_blank"
               rel="noopener noreferrer"
               location="blog_inline"
@@ -361,10 +361,10 @@ export default async function BlogPostPage({
                 className="rounded-[11px]"
               />
               <span className="text-[17px] font-extrabold leading-[1.2] tracking-[-0.015em]">
-                Track any meal in 3 seconds — even the messy ones.
+                Track calories and protein on your iPhone.
               </span>
               <span className="text-[13px] leading-relaxed text-white/70">
-                Free on iOS. 4.9 ★ on the App Store.
+                Log meals manually for free or try photo estimates if eligible.
               </span>
               <span className="inline-flex h-[42px] items-center justify-center gap-2 rounded-[11px] bg-primary-dark text-sm font-bold transition-colors group-hover:bg-primary-700">
                 <AppleLogo className="h-4 w-4" />
@@ -403,8 +403,7 @@ export default async function BlogPostPage({
                   A
                 </span>
                 <span>
-                  <strong className="font-semibold text-foreground">App Store review</strong> · 4.9 ★
-                  average
+                  <strong className="font-semibold text-foreground">App Store review</strong>
                 </span>
               </figcaption>
             </figure>

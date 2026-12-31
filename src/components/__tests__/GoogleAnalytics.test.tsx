@@ -1,3 +1,4 @@
+// @vitest-environment-options {"url":"https://caloriecue.app/"}
 import { useEffect, type ComponentProps } from "react";
 import { act, render, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

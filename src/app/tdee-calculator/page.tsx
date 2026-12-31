@@ -1,3 +1,4 @@
+import { TDEE_FAQ } from "./faq";
 import type { Metadata } from "next";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -8,7 +9,7 @@ import { getAllPosts } from "@/lib/blog";
 import TDEECalculatorClient from "./TDEECalculatorClient";
 
 export const metadata: Metadata = {
-  title: "Free TDEE Calculator — Calculate Your Daily Calorie Needs",
+  title: "Free TDEE Calculator for Daily Calories & Macros",
   description:
     "Calculate your Total Daily Energy Expenditure (TDEE) with our free calculator. Get your BMR, macros, and personalized calorie targets for weight loss or muscle gain.",
   keywords: [
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
     canonical: "https://caloriecue.app/tdee-calculator",
   },
   openGraph: {
-    title: "Free TDEE Calculator — Calculate Your Daily Calorie Needs",
+    title: "Free TDEE Calculator for Daily Calories & Macros",
     description:
       "Calculate your Total Daily Energy Expenditure (TDEE) with our free calculator. Get your BMR, macros, and personalized calorie targets.",
     url: "https://caloriecue.app/tdee-calculator",
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
         url: "https://caloriecue.app/blog/tdee-calculator-og.webp",
         width: 1200,
         height: 630,
-        alt: "Free TDEE Calculator — Calculate Your Daily Calorie Needs",
+        alt: "Free TDEE Calculator for Daily Calories & Macros",
       },
     ],
   },
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
         url: "https://caloriecue.app/blog/tdee-calculator-og.webp",
         width: 1200,
         height: 630,
-        alt: "Free TDEE Calculator — Calculate Your Daily Calorie Needs",
+        alt: "Free TDEE Calculator for Daily Calories & Macros",
       },
     ],
   },
@@ -73,48 +74,11 @@ const webAppJsonLd = {
 
 const faqJsonLd = {
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What is the most accurate BMR formula?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "The Mifflin-St Jeor equation is widely considered the most accurate for most people. If you know your body fat percentage, the Katch-McArdle formula can be more accurate because it accounts for lean body mass.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How many calories should I eat to lose weight?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "A safe and sustainable calorie deficit is 500 calories below your TDEE, which results in approximately 1 pound (0.45 kg) of weight loss per week.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Should I eat back exercise calories?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Generally no, if your activity level already accounts for your exercise routine. Your TDEE calculation includes exercise based on the activity level you selected.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How accurate is a TDEE calculator?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "TDEE calculators provide an estimated starting point — typically within 10% of your actual expenditure. Use the calculator as a baseline, then adjust based on real-world results over 2-3 weeks.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What macronutrient ratio is best for weight loss?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "There's no single best ratio. A balanced split (30% protein, 35% carbs, 35% fat) works well for most people. The most important factor for weight loss is total calories, not the exact macro split.",
-      },
-    },
-  ],
+  mainEntity: TDEE_FAQ.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
 };
 
 const breadcrumbJsonLd = {
@@ -203,7 +167,7 @@ export default function TDEECalculatorPage() {
           <section className="border-t border-border bg-surface">
             <div className="mx-auto flex max-w-6xl flex-col gap-9 px-5 py-20 md:px-8 md:py-28">
               <div className="flex flex-wrap items-end justify-between gap-6">
-                <h2 className="text-display text-foreground">Go deeper.</h2>
+                <h2 className="text-display text-foreground">Understanding your calorie target</h2>
                 <Link
                   href="/blog"
                   className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary-dark transition-colors hover:text-primary-700"
@@ -212,6 +176,16 @@ export default function TDEECalculatorPage() {
                   <span aria-hidden="true">→</span>
                 </Link>
               </div>
+              <p className="max-w-2xl text-muted-foreground">
+                Wondering why your estimate changes? Read about{" "}
+                <Link href="/blog/how-to-speed-up-metabolism" className="font-semibold text-primary-dark underline underline-offset-4">
+                  what affects your metabolic rate
+                </Link>{" "}
+                and see{" "}
+                <Link href="/blog/tdee-calculator-guide" className="font-semibold text-primary-dark underline underline-offset-4">
+                  how to interpret your TDEE
+                </Link>.
+              </p>
               <div className="grid gap-4 md:grid-cols-3">
                 {relatedPosts.map((post, i) => (
                   <BlogPostCardEditorial key={post.slug} post={post} delay={i * 0.06} />
@@ -232,7 +206,7 @@ export default function TDEECalculatorPage() {
               You&apos;ve got the number. Now hit it.
             </h2>
             <p className="relative max-w-[480px] text-[17px] text-white/90">
-              CalorieCue logs any meal from one photo in three seconds. Free on iOS.
+              Log meals manually for free on iPhone. Eligible users can also estimate calories from a photo.
             </p>
             <AppStoreButton variant="solid" location="calculator" className="relative whitespace-nowrap" />
           </div>

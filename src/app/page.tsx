@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -15,25 +16,25 @@ import { Method } from "@/components/landing/Method";
 import { ResultsAndAuthority } from "@/components/landing/ResultsAndAuthority";
 import { buildFaqPageJsonLd } from "@/lib/faq-data";
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
 const softwareAppJsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
+  "@id": "https://caloriecue.app/#app",
+  url: "https://caloriecue.app/",
+  publisher: { "@id": "https://caloriecue.app/#organization" },
   name: "CalorieCue",
-  operatingSystem: "iOS",
+  operatingSystem: "iOS, iPadOS",
   applicationCategory: "HealthApplication",
   description:
-    "Every Bite in Sight, Every Day Done Right. AI-powered calorie tracking app with smart meal analysis, personalized nutrition insights, and effortless food logging.",
+    "Track calories and macros with free manual meal logging. Eligible users can also review and edit AI estimates from meal photos.",
   offers: {
     "@type": "Offer",
     price: "0",
     priceCurrency: "USD",
-  },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: 5.0,
-    reviewCount: 3,
-    bestRating: 5,
-    worstRating: 1,
   },
   downloadUrl:
     "https://apps.apple.com/us/app/caloriecue-calorie-counter/id6757112503",
@@ -46,8 +47,7 @@ const faqJsonLd = buildFaqPageJsonLd();
 
 export const revalidate = 3600; // Revalidate stats every hour
 
-// Verbatim App Store reviews. Keep in sync with aggregateRating.reviewCount
-// in softwareAppJsonLd above.
+// Selected App Store reviews are examples, not an aggregate rating.
 const APP_STORE_REVIEWS = [
   {
     author: "Sol Maraiah",
@@ -71,14 +71,14 @@ const APP_STORE_REVIEWS = [
 const FEATURES = [
   {
     glyph: "AI",
-    title: "A nutritionist in your pocket",
+    title: "Ask your AI Coach",
     description:
       "Ask the AI coach about the tricky decisions — what to order, how to hit protein, what to swap.",
   },
   {
     glyph: "|||",
     title: "Packaged foods, one tap",
-    description: "Scan a barcode for exact nutrition from a verified database.",
+    description: "Scan a barcode, check the serving size against the label and log what you ate.",
   },
   {
     glyph: "Aa",
@@ -88,9 +88,9 @@ const FEATURES = [
   },
   {
     glyph: "↗",
-    title: "Understand why weight moves",
+    title: "See your weight trend",
     description:
-      "Calories, macros and weight trends on one chart, so you can see cause and effect.",
+      "Compare calories, macros and weight over time on one chart.",
   },
   {
     glyph: "⏰",
@@ -102,7 +102,7 @@ const FEATURES = [
     glyph: "♥",
     title: "Syncs with Apple Health",
     description:
-      "Weight, workouts and steps flow in automatically, so your target adjusts to what you actually burned.",
+      "Choose which weight, workout and step data to share with CalorieCue.",
   },
 ];
 
@@ -113,12 +113,10 @@ const MACRO_TILES = [
   { value: "28g", label: "fat", bg: "bg-[#FFF5D1]", color: "text-fat" },
 ];
 
-const FALLBACK_STATS = { total_users: 2990, meals_scanned: 17314, calories_logged: 2875630, app_store_rating: 4.9 };
-
 async function getLandingStats() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!supabaseUrl || !supabaseKey) return FALLBACK_STATS;
+  if (!supabaseUrl || !supabaseKey) return null;
 
   try {
     const res = await fetch(`${supabaseUrl}/rest/v1/rpc/get_landing_page_stats`, {
@@ -129,24 +127,30 @@ async function getLandingStats() {
         "Content-Type": "application/json",
       },
       next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(3000),
     });
-    if (!res.ok) return FALLBACK_STATS;
+    if (!res.ok) return null;
     const data = await res.json();
-    if (!data || !data.total_users) return FALLBACK_STATS;
-    return data as typeof FALLBACK_STATS;
+    const total_users = Number(data?.total_users);
+    const meals_scanned = Number(data?.meals_scanned);
+    const calories_logged = Number(data?.calories_logged);
+    const app_store_rating = Number(data?.app_store_rating);
+    if (![total_users, meals_scanned, calories_logged, app_store_rating].every(n => Number.isFinite(n) && n > 0)
+        || app_store_rating > 5) return null;
+    return { total_users, meals_scanned, calories_logged, app_store_rating };
   } catch {
-    return FALLBACK_STATS;
+    return null;
   }
 }
 
 export default async function Home() {
   const stats = await getLandingStats();
 
-  const statItems = [
-    { value: stats.total_users, suffix: "+", label: "Active users", aria: `${stats.total_users.toLocaleString("en-US")}+ active users` },
+  const statItems = stats ? [
+    { value: stats.total_users, suffix: "+", label: "Users", aria: `${stats.total_users.toLocaleString("en-US")}+ users` },
     { value: stats.meals_scanned, suffix: "+", label: "Meals scanned", aria: `${stats.meals_scanned.toLocaleString("en-US")}+ meals scanned` },
     { value: stats.calories_logged, suffix: "+", label: "Calories logged", aria: `${stats.calories_logged.toLocaleString("en-US")}+ calories logged` },
-  ];
+  ] : [];
 
   return (
     <main className="min-h-screen bg-background overflow-x-clip">
@@ -165,7 +169,7 @@ export default async function Home() {
           sitting between the two client siblings that share goal state. */}
       <HeroAndCalculatorFlow stats={stats}>
         {/* Social Proof Section */}
-        <section
+        {stats && <section
           aria-label="CalorieCue by the numbers"
           className="border-y border-border bg-surface"
         >
@@ -186,7 +190,7 @@ export default async function Home() {
               <span className="text-sm text-subtle">App Store rating</span>
             </FadeInCSS>
           </div>
-        </section>
+        </section>}
       </HeroAndCalculatorFlow>
 
       {/* The Method — educational block (Guardrail 3 bridge moment in step 2) */}
@@ -198,7 +202,7 @@ export default async function Home() {
           <FadeInCSS className="flex max-w-[640px] flex-col gap-3.5">
             <span className="eyebrow">Features</span>
             <h2 className="text-display text-foreground text-balance">
-              Logging that never feels like work.
+              How photo calorie tracking works
             </h2>
           </FadeInCSS>
 
@@ -213,12 +217,12 @@ export default async function Home() {
                 Core feature
               </span>
               <h3 className="text-[clamp(1.625rem,2.6vw,2.125rem)] font-extrabold leading-[1.1] tracking-[-0.02em] text-foreground text-balance">
-                Snap it. Logged in 3 seconds.
+                Check the portions before you save.
               </h3>
               <p className="text-base leading-relaxed text-muted-foreground text-pretty">
-                One photo. The AI names the food, sizes the portion and files
-                calories and macros to your diary — any cuisine, 500+ and
-                counting.
+                Take a photo of your plate. CalorieCue suggests foods and
+                serving sizes. Adjust the amounts and add anything the camera
+                missed, like oil in the pan or dressing on a salad.
               </p>
               <ul className="mt-2 grid grid-cols-4 gap-2" aria-label="Example scan result">
                 {MACRO_TILES.map((tile) => (
@@ -230,6 +234,9 @@ export default async function Home() {
                   </li>
                 ))}
               </ul>
+              <Link href="/blog/ai-calorie-tracking-guide" className="font-semibold text-primary-dark underline underline-offset-4">
+                How accurate are photo calorie estimates?
+              </Link>
             </div>
             <MealScanShowcase />
           </FadeInCSS>
@@ -268,10 +275,10 @@ export default async function Home() {
             aria-hidden="true"
           />
           <h2 className="relative max-w-[620px] text-balance text-[clamp(2rem,4.2vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.03em]">
-            Pick your goal. We&apos;ll handle the math.
+            Log your first meal with CalorieCue.
           </h2>
           <p className="relative max-w-[480px] text-[17px] text-white/90">
-            Free on iOS. Your first scan takes three seconds.
+            Start with free manual logging on iPhone. Eligible users can try up to three photo scans a day for free.
           </p>
 
           {/* Two paths in v1 — download or read the guides.

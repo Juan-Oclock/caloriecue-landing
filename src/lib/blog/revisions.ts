@@ -29,7 +29,9 @@ async function read<T>(query: string): Promise<T | null> {
 const changes = cache(async () => {
   const rows = await read<Change[]>("changes");
   return new Map(
-    (Array.isArray(rows) ? rows : []).map(
+    (Array.isArray(rows) ? rows : []).filter(
+      r => r && typeof r.modified_at === "string" && Number.isFinite(Date.parse(r.modified_at)),
+    ).map(
       (r) => [r.bundled ? r.slug : "articles/" + r.slug, r],
     ),
   );
@@ -44,6 +46,10 @@ function summary(original: BlogPostMeta, row: Change) {
 }
 export async function revisedPosts(posts: BlogPostMeta[]) {
   const bySlug = await changes();
+  return applyRevisions(posts, bySlug);
+}
+
+function applyRevisions(posts: BlogPostMeta[], bySlug: Map<string, Change>) {
   return posts.map((p) => {
     const change = bySlug.get(p.slug);
     return change ? summary(p, change) : p;
@@ -52,11 +58,11 @@ export async function revisedPosts(posts: BlogPostMeta[]) {
 export async function publishedPosts() {
   const guides = getAllPosts();
   const reserved = new Set(guides.map((p) => "articles/" + p.slug));
-  const posts = await studioPosts();
-  return revisedPosts([
+  const [posts, bySlug] = await Promise.all([studioPosts(), changes()]);
+  return applyRevisions([
     ...posts.filter((p) => !reserved.has(p.slug)),
     ...guides,
-  ]);
+  ], bySlug);
 }
 
 // Only locally authored MDX can enter the compiler. Rebuild FAQ schema from

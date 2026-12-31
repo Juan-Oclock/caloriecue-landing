@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
+  openGraph: null,
+  twitter: null,
   robots: { index: false, follow: false },
 };
 
@@ -12,8 +14,11 @@ export default function NotFound() {
       <div className="text-center max-w-md">
         <h1 className="text-6xl font-bold text-foreground mb-4">404</h1>
         <p className="text-lg text-muted-foreground mb-8">
-          The page you&apos;re looking for doesn&apos;t exist.
+          We couldn&apos;t find that page. Search the guides by food, topic or app.
         </p>
+        <Link href="/blog" className="mb-6 block font-semibold text-primary-dark underline underline-offset-4">
+          Browse nutrition guides
+        </Link>
         <Link
           href="/"
           className="btn-primary inline-flex items-center gap-2 text-sm py-3 px-6"

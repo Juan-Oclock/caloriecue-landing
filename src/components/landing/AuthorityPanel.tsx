@@ -17,12 +17,15 @@ export function AuthorityPanel({ className = "" }: { className?: string }) {
     <div className={`flex flex-col gap-5 ${className}`}>
       <div className="flex flex-col gap-2">
         <h3 className="text-base font-bold text-foreground">
-          Built on validated science
+          How we estimate your calorie target
         </h3>
         <p className="text-[17px] leading-[1.5] text-muted-foreground text-pretty">
-          Mifflin-St Jeor — the most validated BMR formula in clinical use.
-          Estimates land within 10–15% of reality, and the app adjusts as you
-          log.
+          We use the{" "}
+          <a className="text-primary-dark underline underline-offset-4" href="https://pubmed.ncbi.nlm.nih.gov/2305711/">
+            Mifflin-St Jeor equation
+          </a>{" "}
+          to estimate how much energy you use at rest. Your activity level helps
+          estimate the rest of your day.
         </p>
       </div>
 
@@ -39,8 +42,8 @@ export function AuthorityPanel({ className = "" }: { className?: string }) {
       </ol>
 
       <p className="text-sm leading-relaxed text-subtle">
-        A starting point, not medical advice — adjust as you learn what works
-        for your body.
+        This estimate is a starting point for adults. Ask a healthcare professional
+        for individual advice, especially during pregnancy or breastfeeding.
       </p>
 
       <a

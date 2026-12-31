@@ -106,11 +106,11 @@ export default function BlogListingClient({
                 Guides · {posts.length} articles
               </span>
               <h1 className="text-hero text-foreground text-balance">
-                Nutrition, without the homework.
+                Calorie counting guides and protein charts
               </h1>
               <p className="text-lg leading-[1.45] text-muted-foreground text-pretty md:text-xl">
-                Evidence-led guides on protein, calorie tracking, grocery lists
-                and food rankings — written to be used, not just read.
+                Compare foods by serving, plan a grocery run or find a tracking
+                app that fits your routine.
               </p>
             </div>
 

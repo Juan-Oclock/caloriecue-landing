@@ -7,6 +7,12 @@ export const metadata: Metadata = {
   description:
     "Sources, serving weights, and calorie estimates for the 80 foods in CalorieCue’s calorie counting guide.",
   alternates: { canonical: "https://caloriecue.app/food-reference-sources" },
+  openGraph: {
+    url: "/food-reference-sources",
+    title: "Food Reference Sources | CalorieCue",
+    description: "Check serving weights, calorie estimates and sources for 80 foods in the calorie counting guide.",
+  },
+  twitter: { card: "summary", title: "Food Reference Sources | CalorieCue", description: "Serving weights, calories and sources for 80 foods." },
 };
 
 type SourceRow = {

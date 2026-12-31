@@ -1,5 +1,6 @@
 "use client";
 
+import { TDEE_FAQ } from "./faq";
 import { useReducer, useState, useMemo, useCallback, type FormEvent } from "react";
 import FadeInCSS from "@/components/FadeInCSS";
 import TrackedAppStoreLink from "@/components/TrackedAppStoreLink";
@@ -189,34 +190,6 @@ function isStepValid(state: State, step: number): boolean {
 }
 
 // --- Copy -----------------------------------------------------------------
-
-const TDEE_FAQ = [
-  {
-    question: "What is the most accurate BMR formula?",
-    answer:
-      "The Mifflin-St Jeor equation is considered the most accurate for most people and is our default formula. The Katch-McArdle formula can be more accurate if you know your body fat percentage, as it accounts for lean body mass. We show results from multiple formulas so you can compare.",
-  },
-  {
-    question: "How many calories should I eat to lose weight?",
-    answer:
-      "A common recommendation is to eat 500 calories below your TDEE, which creates a deficit of approximately 1 pound (0.45 kg) of weight loss per week. This is considered a safe and sustainable rate. Larger deficits can lead to muscle loss and metabolic adaptation.",
-  },
-  {
-    question: "Should I eat back exercise calories?",
-    answer:
-      "It depends on your goals and how your activity level is already factored in. If you selected an activity level that includes your exercise, eating back exercise calories could lead to overcounting. If you chose a lower activity level and do extra workouts, you may want to eat back a portion (about 50-75%) of those calories.",
-  },
-  {
-    question: "How accurate is a TDEE calculator?",
-    answer:
-      "TDEE calculators provide a solid estimate — typically within 10% of your actual expenditure. However, individual factors like genetics, hormones, NEAT (non-exercise activity thermogenesis), and metabolic adaptation can cause variations. Use your calculated TDEE as a starting point, then adjust based on real-world results over 2-4 weeks.",
-  },
-  {
-    question: "What macronutrient ratio is best for weight loss?",
-    answer:
-      "There is no single best ratio, but a balanced split of 30% protein, 35% carbs, and 35% fat works well for most people. Higher protein (40%) can help preserve muscle during a calorie deficit. The most important factor for weight loss is total calories, not the exact macro split.",
-  },
-];
 
 const EXPLAINERS = [
   {
@@ -886,8 +859,11 @@ export default function TDEECalculatorClient() {
                 Mifflin-St Jeor, then an activity multiplier.
               </h3>
               <p className="text-[15px] leading-relaxed text-white/70">
-                Our default and the ADA-recommended BMR formula. We also show Harris-Benedict
-                (revised) and Katch-McArdle when body fat is known.
+                Our default estimate uses the{" "}
+                <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" className="underline underline-offset-4">
+                  original study of resting energy use in 498 adults
+                </a>. We also show revised Harris-Benedict and, when body fat is known,
+                Katch-McArdle.
               </p>
             </div>
             <div className="flex flex-col gap-2 rounded-[14px] border border-white/10 bg-white/[0.06] px-[18px] py-4 font-mono text-[13px] leading-[1.7] text-white/90">

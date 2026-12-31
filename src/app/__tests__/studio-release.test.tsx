@@ -36,6 +36,14 @@ describe("Content Studio", () => {
     );
     expect(page).toContain("A cover");
     expect(page).toContain("&lt;script&gt;danger()");
+    expect(page).not.toContain("<script>danger()");
+    const doc = new DOMParser().parseFromString(page, "text/html");
+    const schema = JSON.parse(doc.querySelector('script[type="application/ld+json"]')!.textContent!);
+    expect(schema).toMatchObject({
+      "@type": "BlogPosting",
+      headline: post.title,
+      mainEntityOfPage: "https://caloriecue.app/blog/articles/fictional-guide",
+    });
   });
   it("rejects an invalid article path without a request", async () => {
     const fetchMock = vi.fn();

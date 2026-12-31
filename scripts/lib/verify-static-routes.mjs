@@ -3,6 +3,7 @@ export const requiredStaticRoutes = [
   "/blog",
   "/tdee-calculator",
   "/blog/feed.xml",
+  "/sitemap.xml",
   "/api/cheat-sheet/pdf",
   "/api/macro-cheat-sheet/pdf",
 ];

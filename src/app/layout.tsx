@@ -4,15 +4,17 @@ import { SOCIAL_LINKS } from "@/lib/social-links";
 import "./globals.css";
 
 const siteUrl = "https://caloriecue.app";
+const homeTitle = "Photo Calorie Counter & Macro Tracker for iOS | CalorieCue";
+const homeDescription =
+  "Use CalorieCue’s photo calorie counter to estimate calories, protein, carbs and fat on iPhone. Log meals manually for free or try AI scans if eligible.";
 
 export const metadata: Metadata = {
   // Basic metadata
   title: {
-    default: "CalorieCue — AI Photo Calorie Tracker",
+    default: homeTitle,
     template: "%s | CalorieCue",
   },
-  description:
-    "Snap a photo of any meal and get instant calorie and macro tracking. Works on any cuisine. Free on iOS.",
+  description: homeDescription,
   keywords: [
     "calorie tracker",
     "calorie counting app",
@@ -45,11 +47,9 @@ export const metadata: Metadata = {
     },
   },
 
-  // Canonical URL
+  // Each public page declares its own canonical. Unknown URLs and utility
+  // pages must not inherit a canonical pointing at the homepage.
   metadataBase: new URL(siteUrl),
-  alternates: {
-    canonical: siteUrl,
-  },
 
   // Open Graph (Facebook, LinkedIn, etc.)
   openGraph: {
@@ -57,9 +57,8 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "CalorieCue",
-    title: "CalorieCue — AI Photo Calorie Tracker",
-    description:
-      "Snap a photo of any meal and get instant calorie and macro tracking. Works on any cuisine. Free on iOS.",
+    title: homeTitle,
+    description: homeDescription,
     images: [
       {
         url: "/opengraph-image",
@@ -73,9 +72,8 @@ export const metadata: Metadata = {
   // Twitter Card
   twitter: {
     card: "summary_large_image",
-    title: "CalorieCue — AI Photo Calorie Tracker",
-    description:
-      "Snap a photo of any meal and get instant calorie and macro tracking. Works on any cuisine. Free on iOS.",
+    title: homeTitle,
+    description: homeDescription,
     images: ["/twitter-image"],
     creator: "@caloriecue",
   },

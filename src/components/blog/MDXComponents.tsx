@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { slugify } from "@/lib/blog";
+import { blogCampaignUrl } from "@/lib/blog/app-store-campaigns";
 import type { MDXComponents as MDXComponentsType } from "mdx/types";
 import React, { type ReactNode } from "react";
 import CheatSheetForm from "./CheatSheetForm";
@@ -160,7 +161,7 @@ function BlogImage({
 function AppStoreLink({ contentSlug }: { contentSlug: string }) {
   return (
     <TrackedAppStoreLink
-      href={`https://apps.apple.com/us/app/caloriecue-calorie-counter/id6757112503?utm_source=blog&utm_medium=inline_cta&utm_content=${encodeURIComponent(contentSlug)}`}
+      href={blogCampaignUrl(contentSlug, "inline_cta")}
       target="_blank"
       rel="noopener noreferrer"
       location="blog_inline"

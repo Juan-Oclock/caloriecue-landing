@@ -16,7 +16,8 @@ export default function AnimatedCounter({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || !window.IntersectionObserver ||
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         setIsInView(true);

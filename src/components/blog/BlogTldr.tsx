@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { AppleLogo } from "@/components/AppStoreButton";
 import TrackedAppStoreLink from "@/components/TrackedAppStoreLink";
+import { blogCampaignUrl } from "@/lib/blog/app-store-campaigns";
 
 type BlogTldrProps = {
   body?: string;
@@ -12,19 +13,17 @@ type BlogTldrProps = {
   readingTime?: number;
 };
 
-const APP_STORE_URL = "https://apps.apple.com/us/app/caloriecue-calorie-counter/id6757112503";
-
 const CTA_CLASS =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-[9px] bg-[#F4DFCF] px-4 py-3 text-[13px] font-semibold text-[#38281F] transition-colors hover:bg-[#FBEBDD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F4DFCF] motion-reduce:transition-none";
 
-function CtaBody({ href, utmContent }: { href: string; utmContent: string }) {
+function CtaBody({ utmContent }: { utmContent: string }) {
   return (
     <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-[#55483F] pt-5 sm:flex-row sm:items-center">
       <p className="text-[13px] leading-normal text-[#C6B9B0]">
-        Track any meal in 3 seconds,<br />even the messy ones.
+        Keep a food diary and track your macros on iPhone.
       </p>
       <TrackedAppStoreLink
-        href={href}
+        href={blogCampaignUrl(utmContent, "tldr_cta")}
         target="_blank"
         rel="noopener noreferrer"
         location="blog_tldr"
@@ -44,14 +43,11 @@ function TldrCta({ utmContent }: { utmContent: string }) {
 
   if (isInApp) return null;
 
-  const href = `${APP_STORE_URL}?utm_source=blog&utm_medium=tldr_cta&utm_content=${encodeURIComponent(utmContent)}`;
-  return <CtaBody href={href} utmContent={utmContent} />;
+  return <CtaBody utmContent={utmContent} />;
 }
 
 export default function BlogTldr({ body, utmContent, readingTime }: BlogTldrProps) {
   if (!body) return null;
-
-  const fallbackHref = `${APP_STORE_URL}?utm_source=blog&utm_medium=tldr_cta&utm_content=${encodeURIComponent(utmContent)}`;
 
   return (
     <aside
@@ -67,7 +63,7 @@ export default function BlogTldr({ body, utmContent, readingTime }: BlogTldrProp
           {body}
         </p>
       </div>
-      <Suspense fallback={<CtaBody href={fallbackHref} utmContent={utmContent} />}>
+      <Suspense fallback={<CtaBody utmContent={utmContent} />}>
         <TldrCta utmContent={utmContent} />
       </Suspense>
     </aside>

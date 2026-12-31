@@ -26,7 +26,7 @@ describe('ResultsAndAuthority', () => {
   it('no longer renders the authority block (moved beside the calculator)', () => {
     render(<ResultsAndAuthority reviews={REVIEWS} />);
     expect(
-      screen.queryByRole('heading', { name: /built on validated science/i }),
+      screen.queryByRole('heading', { name: /how we estimate your calorie target/i }),
     ).not.toBeInTheDocument();
     expect(screen.queryByText(/mifflin-st jeor/i)).not.toBeInTheDocument();
   });

@@ -13,22 +13,22 @@ const PATHWAYS: PathwayConfig[] = [
     goal: "lose-weight",
     label: "Lose weight",
     supportingCopy:
-      "Cut without losing your sanity. Find your deficit, eat enough protein.",
+      "Estimate your calorie target and plan meals for the week.",
   },
   {
     goal: "build-muscle",
     label: "Build muscle",
-    supportingCopy: "Eat enough to grow. Hit protein. Train, recover, repeat.",
+    supportingCopy: "Compare protein sources and track your macros.",
   },
   {
     goal: "maintain",
     label: "Maintain",
-    supportingCopy: "Stay consistent and flexible without guessing.",
+    supportingCopy: "Understand daily energy needs and changes over time.",
   },
   {
     goal: "gain-weight",
     label: "Gain weight",
-    supportingCopy: "Eat more without eating worse.",
+    supportingCopy: "Compare portions and find ways to add calories to meals.",
   },
 ];
 
@@ -43,8 +43,8 @@ export function GoalPathways() {
       <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-20 md:px-8 md:py-28">
         <FadeInCSS className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex max-w-[560px] flex-col gap-3.5">
-            <span className="eyebrow">Goal pathways</span>
-            <h2 className="text-display text-foreground">Guides for your goal.</h2>
+            <span className="eyebrow">Free resources</span>
+            <h2 className="text-display text-foreground">Nutrition guides for your goal</h2>
           </div>
           <Link
             href="/blog"
@@ -54,6 +54,13 @@ export function GoalPathways() {
             <span aria-hidden="true">→</span>
           </Link>
         </FadeInCSS>
+
+        <nav aria-label="Popular guides" className="flex flex-wrap gap-x-6 gap-y-3 text-[15px] font-semibold text-primary-dark underline underline-offset-4">
+          <Link href="/blog/calorie-counting-cheat-sheet">Printable calorie counting cheat sheet</Link>
+          <Link href="/blog/calories-per-gram">Grams to calories calculator</Link>
+          <Link href="/blog/high-protein-low-calorie-grocery-list">High-protein grocery list</Link>
+          <Link href="/blog/best-free-calorie-counter-apps">Compare free calorie counter apps</Link>
+        </nav>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           {PATHWAYS.map((pathway, i) => {

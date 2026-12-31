@@ -1,40 +1,38 @@
 import { publishedPosts } from "@/lib/blog/revisions";
 import { MetadataRoute } from "next";
 
-
 const SITE_URL = "https://caloriecue.app";
 const STATIC_LAST_MODIFIED = {
-  home: new Date("2026-07-06T00:00:00.000Z"),
-  tdeeCalculator: new Date("2026-07-02T00:00:00.000Z"),
-  support: new Date("2026-06-01T00:00:00.000Z"),
-  privacy: new Date("2026-06-01T00:00:00.000Z"),
-  terms: new Date("2026-06-01T00:00:00.000Z"),
+  home: new Date("2026-12-31"),
+  tdeeCalculator: new Date("2026-12-31"),
+  blog: new Date("2026-12-31"),
+  sources: new Date("2026-11-03"),
+  support: new Date("2026-12-26"),
+  privacy: new Date("2026-12-26"),
+  terms: new Date("2026-12-26"),
 };
 
 export const revalidate = 60;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = (await publishedPosts());
-
-  const blogEntries: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: new Date(post.dateModified ?? post.date),
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
-
-  // Posts are sorted by publication date, so a refresh of an older guide
-  // may be newer than the first post in the list.
-  const latestPostDate = posts.length > 0
-    ? new Date(Math.max(...posts.map((post) => new Date(post.dateModified ?? post.date).getTime())))
-    : STATIC_LAST_MODIFIED.home;
+  const posts = await publishedPosts();
+  let blogUpdated = STATIC_LAST_MODIFIED.blog;
+  const blogEntries: MetadataRoute.Sitemap = posts.map((post) => {
+    // Never let a bad date from the publishing service break XML serialization.
+    const lastModified = [post.dateModified, post.date]
+      .map(value => new Date(value ?? ""))
+      .find(date => Number.isFinite(date.getTime()));
+    if (lastModified && lastModified > blogUpdated) blogUpdated = lastModified;
+    return { url: `${SITE_URL}/blog/${post.slug}`, lastModified };
+  });
 
   return [
-    { url: SITE_URL, lastModified: STATIC_LAST_MODIFIED.home, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE_URL}/tdee-calculator`, lastModified: STATIC_LAST_MODIFIED.tdeeCalculator, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/blog`, lastModified: latestPostDate, changeFrequency: "weekly", priority: 0.8 },
+    { url: SITE_URL, lastModified: STATIC_LAST_MODIFIED.home },
+    { url: `${SITE_URL}/tdee-calculator`, lastModified: STATIC_LAST_MODIFIED.tdeeCalculator },
+    { url: `${SITE_URL}/blog`, lastModified: blogUpdated },
     ...blogEntries,
-    { url: `${SITE_URL}/support`, lastModified: STATIC_LAST_MODIFIED.support, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${SITE_URL}/privacy`, lastModified: STATIC_LAST_MODIFIED.privacy, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${SITE_URL}/terms`, lastModified: STATIC_LAST_MODIFIED.terms, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${SITE_URL}/food-reference-sources`, lastModified: STATIC_LAST_MODIFIED.sources },
+    { url: `${SITE_URL}/support`, lastModified: STATIC_LAST_MODIFIED.support },
+    { url: `${SITE_URL}/privacy`, lastModified: STATIC_LAST_MODIFIED.privacy },
+    { url: `${SITE_URL}/terms`, lastModified: STATIC_LAST_MODIFIED.terms },
   ];
 }

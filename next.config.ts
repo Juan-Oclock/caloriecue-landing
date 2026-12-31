@@ -18,6 +18,28 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      // Search Console traced these exact truncated URLs to Facebook shares.
+      // Avoid prefix rules that would also catch current or future guides.
+      {
+        source: '/blog/why',
+        destination: '/blog/why-your-weight-fluctuates-daily',
+        statusCode: 301,
+      },
+      {
+        source: '/blog/protein-per-',
+        destination: '/blog/protein-per-calorie',
+        statusCode: 301,
+      },
+      {
+        source: '/blog/calories-per-',
+        destination: '/blog/calories-per-gram',
+        statusCode: 301,
+      },
+      {
+        source: '/blog/what-to-eat-to-',
+        destination: '/blog/what-to-eat-to-lose-weight',
+        statusCode: 301,
+      },
       {
         // Existing ebook links should open readable sources, not a raw CSV.
         source: '/downloads/caloriecue-food-reference-sources.csv',

@@ -11,9 +11,15 @@ import {
 
 export default function GoogleAnalytics() {
   const pathname = usePathname();
+  const [productionHost, setProductionHost] = useState(false);
   const [configReady, setConfigReady] = useState(false);
   const previousPageLocation = useRef<string | null>(null);
   const handleConfigReady = useCallback(() => setConfigReady(true), []);
+
+  // Avoid sending localhost and Vercel preview visits to the live property.
+  useEffect(() => {
+    setProductionHost(window.location.hostname === "caloriecue.app");
+  }, []);
 
   useEffect(() => {
     if (!configReady || !pathname) return;
@@ -31,6 +37,8 @@ export default function GoogleAnalytics() {
     });
     previousPageLocation.current = pageContext.page_location;
   }, [configReady, pathname]);
+
+  if (!productionHost) return null;
 
   return (
     <>

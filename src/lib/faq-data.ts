@@ -25,32 +25,32 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: "What types of food can CalorieCue recognize?",
     answer:
-      "CalorieCue works with virtually any food — home-cooked meals, restaurant dishes, mixed plates, single items, and any cuisine from sushi to sinigang. You can also scan barcodes on packaged foods or log meals manually with natural language.",
+      "You can photograph a home-cooked meal, a restaurant dish or a single food. For mixed dishes, check the ingredients and portions the app suggests. You can also scan packaged foods or enter a meal manually.",
   },
   {
     question: "How is this different from MyFitnessPal or Lose It?",
     answer:
-      "CalorieCue is photo-first — just snap a picture instead of searching through endless food databases. Our AI Coach (Cue) provides personalized nutrition advice on demand, and the interface is designed for speed: log a meal in 3 seconds, not 30.",
+      "CalorieCue lets eligible users start a diary entry with a photo, review the estimated portions and edit them before saving. You can also log meals manually for free and track calories and macros against a daily target.",
   },
   {
     question: "Is calorie tracking effective for weight loss?",
     answer:
-      "Yes, when done consistently. Meta-analyses show calorie tracking improves weight-loss outcomes, primarily by increasing awareness of what and how much you eat. The exact method matters less than consistency over time.",
+      "A food diary can help you notice patterns in what you eat and compare your meals with your goals. Weight changes also depend on factors such as activity, sleep, health and medications.",
   },
   {
     question: "Do I need to track every day?",
     answer:
-      "No — but more days tracked usually means better results. Most people see good outcomes tracking 5–6 days per week. Weekly averages matter more than perfect daily logging.",
+      "No. Try logging a few typical days, including a weekend day, to see how your meals vary. Missing entries can make your weekly totals look lower than they are.",
   },
   {
     question: "What if I eat out a lot?",
     answer:
-      "Eating out is easy. Photo-scan your plate, or scan your receipt to capture everything you ordered in one go. For chains, the barcode scanner pulls verified data. Estimates can be slightly less precise for unique restaurant dishes — that's normal for any tracker, and you can always re-analyze a result.",
+      "When the restaurant publishes nutrition information, use it to check your entry. For a photo estimate, review the portion you actually ate and add extras such as sauces, drinks or sides.",
   },
   {
     question: "How many calories should I eat to lose 1 lb per week?",
     answer:
-      "Roughly 500 calories below your TDEE per day. Use the calculator above to find your number; it does the math for you.",
+      "There’s no fixed calorie target that guarantees a specific weekly change. The calculator estimates daily energy needs for adults. Ask a healthcare professional about a target and pace that fit your health and circumstances.",
   },
   {
     question: "Is my data private and secure?",

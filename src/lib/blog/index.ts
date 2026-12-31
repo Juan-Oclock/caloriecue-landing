@@ -139,13 +139,20 @@ export function getPostsByTag(tag: string, limit?: number): BlogPostMeta[] {
   return typeof limit === "number" ? matches.slice(0, limit) : matches;
 }
 
-/**
- * Curated pathway for a single goal: most recent N posts tagged
- * with that goal. Wraps `getPostsByTag` and constrains the tag
- * to the goal-tag union so callers can't pass arbitrary strings.
- */
+// Several guides share tags. Prioritize relevant entry points so weight
+// loss articles don't occupy the weight gain section on the homepage.
+const featuredByGoal: Record<GoalTag, string[]> = {
+  "lose-weight": ["how-to-calculate-calorie-deficit", "what-to-eat-to-lose-weight", "calorie-counting-meal-prep"],
+  "build-muscle": ["protein-per-calorie", "chicken-breast-calories-protein", "how-to-count-macros"],
+  maintain: ["how-to-maintain-weight-loss", "how-to-speed-up-metabolism", "what-does-2000-calories-look-like"],
+  "gain-weight": ["how-many-calories-should-i-eat", "calories-in-food-list", "calories-in-popular-foods"],
+};
+
 export function getGoalPathway(goal: GoalTag, limit: number = 3): BlogPostMeta[] {
-  return getPostsByTag(goal, limit);
+  const posts = getPostsByTag(goal);
+  const featured = featuredByGoal[goal];
+  const selected = featured.flatMap(slug => posts.filter(post => post.slug === slug));
+  return [...selected, ...posts.filter(post => !featured.includes(post.slug))].slice(0, limit);
 }
 
 export function getAllTags(): string[] {

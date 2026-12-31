@@ -24,7 +24,7 @@ const METHOD_STEPS: MethodStep[] = [
   {
     when: "Every meal",
     title: "Track without burning out",
-    body: "Logging fatigue is why people quit. With CalorieCue a meal is one photo and three seconds — so the habit survives a busy week.",
+    body: "Save a meal in CalorieCue by hand or start with a photo. Check the foods and portions before you save.",
     action: "See how scanning works",
     href: "#features",
     bridge: true,
@@ -32,14 +32,14 @@ const METHOD_STEPS: MethodStep[] = [
   {
     when: "Every Sunday",
     title: "Trust weekly averages",
-    body: "One high day doesn’t ruin a week. Your 7-day average is the only number that matters, and Insights puts it front and centre.",
+    body: "Use Insights to compare your seven-day average with your daily logs. One unusual day is easier to understand in context.",
     action: "Why averages beat perfect days",
     href: "/blog/why-your-weight-fluctuates-daily",
   },
   {
     when: "Weeks 2–3",
-    title: "Adjust on evidence, not emotion",
-    body: "Check the scale and your progress photos. Stalled? Move the target about 100 kcal and reassess. Adaptive TDEE does the math for you.",
+    title: "Review your progress",
+    body: "Look back at your logs, activity and weight trend before you decide whether your target needs an update.",
     action: "Read the adjustment guide",
     href: "/blog/how-to-break-weight-loss-plateau",
   },
@@ -64,23 +64,22 @@ export function Method() {
               That&apos;s the whole system.
             </h2>
             <p className="max-w-[420px] text-[17px] leading-[1.5] text-white/70 text-pretty">
-              What separates people who hit their number on purpose from people
-              who try and quit. Nothing here is clever — it&apos;s just
-              repeatable.
+              Start with your daily target, then use your meal diary to see
+              what a typical week looks like.
             </p>
             <div className="flex flex-wrap gap-6 pt-2">
               <div className="flex flex-col gap-0.5">
                 <span className="text-[28px] font-extrabold tracking-[-0.02em] font-rounded">
-                  3 sec
+                  1 photo
                 </span>
-                <span className="text-[13px] text-white/70">per meal logged</span>
+                <span className="text-[13px] text-white/70">per meal estimate</span>
               </div>
               <div className="flex flex-col gap-0.5">
                 <span className="text-[28px] font-extrabold tracking-[-0.02em] font-rounded">
                   7 days
                 </span>
                 <span className="text-[13px] text-white/70">
-                  the only average that matters
+                  in a weekly average
                 </span>
               </div>
             </div>

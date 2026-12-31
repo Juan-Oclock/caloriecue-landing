@@ -6,12 +6,12 @@ import { Hero } from '@/components/landing/Hero';
 const STATS = { total_users: 2990, meals_scanned: 17314, app_store_rating: 4.9 };
 
 describe('Hero', () => {
-  it('renders the Goal-First H1 (single H1, two lines + coral accent)', () => {
+  it('uses one H1 describing the app and its platform', () => {
     render(<Hero selectedGoal={null} onGoalSelect={() => {}} stats={STATS} />);
     const h1s = screen.getAllByRole('heading', { level: 1 });
     expect(h1s).toHaveLength(1);
-    // H1 spans two lines with a styled span; assert on textContent.
-    expect(h1s[0].textContent?.replace(/\s+/g, ' ')).toMatch(/Pick your goal\.\s*We'll do the math\./);
+    expect(h1s[0]).toHaveTextContent('Photo calorie counter for iPhone');
+    expect(screen.getByRole('link', {name: /check AI scan eligibility/i})).toHaveAttribute('href', '#pricing');
   });
 
   it('sub-headline names the calorie target and photo logging (SEO copy)', () => {
@@ -100,6 +100,12 @@ describe('Hero', () => {
     expect(body).toMatch(/4\.9 on the App Store/);
     // 2990 → "2,900+" (rounded down to a friendly figure)
     expect(body).toMatch(/2,900\+ people tracking/);
+  });
+
+  it('omits unverifiable numbers when the stats service is unavailable', () => {
+    render(<Hero selectedGoal={null} onGoalSelect={() => {}} stats={null} />);
+    expect(screen.queryByText(/people tracking/i)).not.toBeInTheDocument();
+    expect(screen.getByText('CalorieCue for iPhone and iPad')).toBeInTheDocument();
   });
 
   it('formatPeopleCount rounds down to friendly figures', async () => {

@@ -13,10 +13,13 @@ import GuideDirectory from "@/components/blog/GuideDirectory";
 const FEATURED_SLUG = "macro-tracking-cheat-sheet";
 const FEATURED_KICKER = "Free PDF";
 
+const title = "Calorie Counting Guides, Protein Charts & Meal Plans";
+const description =
+  "Look up calories and protein by serving, compare tracking apps and plan meals with grocery lists, portion calculators and printable cheat sheets.";
+
 export const metadata: Metadata = {
-  title: "Blog",
-  description:
-    "Tips, guides, and insights on nutrition tracking, healthy eating, and AI-powered calorie counting from the CalorieCue team.",
+  title,
+  description,
   keywords: [
     "calorie tracking blog",
     "nutrition tips",
@@ -31,17 +34,15 @@ export const metadata: Metadata = {
     canonical: "https://caloriecue.app/blog",
   },
   openGraph: {
-    title: "Blog | CalorieCue",
-    description:
-      "Tips, guides, and insights on nutrition tracking, healthy eating, and AI-powered calorie counting.",
+    title: `${title} | CalorieCue`,
+    description,
     url: "https://caloriecue.app/blog",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Blog | CalorieCue",
-    description:
-      "Tips, guides, and insights on nutrition tracking, healthy eating, and AI-powered calorie counting.",
+    title: `${title} | CalorieCue`,
+    description,
   },
 };
 
@@ -55,9 +56,8 @@ export default async function BlogPage() {
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "CalorieCue Blog",
-    description:
-      "Tips, guides, and insights on nutrition tracking, healthy eating, and AI-powered calorie counting.",
+    name: title,
+    description,
     url: "https://caloriecue.app/blog",
     mainEntity: {
       "@type": "ItemList",
@@ -86,6 +86,13 @@ export default async function BlogPage() {
         featuredKicker={pinned ? FEATURED_KICKER : undefined}
       >
         <GuideDirectory posts={allPosts} />
+        <p className="mt-6 text-sm text-muted-foreground">
+          Check the{" "}
+          <a className="font-semibold text-primary-dark underline underline-offset-4" href="/food-reference-sources">
+            serving weights and calorie sources for 80 foods
+          </a>{" "}
+          in our printable guide.
+        </p>
       </BlogListingClient>
       <Footer />
     </main>

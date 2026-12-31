@@ -18,19 +18,19 @@ describe('sitemap SEO hygiene', () => {
     const entries = new Map((await sitemap()).map((entry) => [entry.url, entry]));
 
     expect(new Date(entries.get('https://caloriecue.app')!.lastModified!).toISOString()).toBe(
-      '2026-07-06T00:00:00.000Z',
+      '2026-12-31T00:00:00.000Z',
     );
     expect(new Date(entries.get('https://caloriecue.app/tdee-calculator')!.lastModified!).toISOString()).toBe(
-      '2026-07-02T00:00:00.000Z',
+      '2026-12-31T00:00:00.000Z',
     );
     expect(new Date(entries.get('https://caloriecue.app/support')!.lastModified!).toISOString()).toBe(
-      '2026-06-01T00:00:00.000Z',
+      '2026-12-26T00:00:00.000Z',
     );
     expect(new Date(entries.get('https://caloriecue.app/privacy')!.lastModified!).toISOString()).toBe(
-      '2026-06-01T00:00:00.000Z',
+      '2026-12-26T00:00:00.000Z',
     );
     expect(new Date(entries.get('https://caloriecue.app/terms')!.lastModified!).toISOString()).toBe(
-      '2026-06-01T00:00:00.000Z',
+      '2026-12-26T00:00:00.000Z',
     );
   });
 

@@ -23,17 +23,17 @@ const source = fs.readFileSync(PAGE_PATH, 'utf-8').replace(/&apos;/g, "'");
 // Feature 5 — its presence is now asserted by Method.test.tsx.
 // Landing A — Goal First redesign copy (Sept 2026).
 const NEW_HEADERS = [
-  'Logging that never feels like work.',
-  'Snap it. Logged in 3 seconds.',
-  'A nutritionist in your pocket',
+  'How photo calorie tracking works',
+  'Check the portions before you save.',
+  'Ask your AI Coach',
   'Packaged foods, one tap',
   'Log before you forget',
-  'Understand why weight moves',
+  'See your weight trend',
   'Stay on track eating out',
   'Syncs with Apple Health',
   // Note: "Real people. Real results." lives in ResultsAndAuthority.tsx —
   // its presence is asserted by ResultsAndAuthority.test.tsx.
-  "Pick your goal. We'll handle the math.",
+  "Log your first meal with CalorieCue.",
 ];
 
 // Old strings that must no longer appear as headers/labels on the page.

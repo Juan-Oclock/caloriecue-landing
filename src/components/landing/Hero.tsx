@@ -21,7 +21,7 @@ export interface HeroProps {
     total_users: number;
     meals_scanned: number;
     app_store_rating: number;
-  };
+  } | null;
 }
 
 interface GoalConfig {
@@ -56,28 +56,27 @@ export function Hero({ selectedGoal, onGoalSelect, stats }: HeroProps) {
     <section id="top" className="relative overflow-x-clip px-5 pt-28 md:px-8 md:pt-36 lg:pt-40">
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
         {/* Left: content */}
-        <div className="flex flex-col gap-7">
+        <div className="flex flex-col gap-5 sm:gap-7">
           {/* Trust badge */}
           <p className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-surface py-1.5 pl-2.5 pr-3.5 text-[13px] font-medium text-muted-foreground">
-            <span className="text-xs tracking-[1px] text-primary" aria-hidden="true">
-              ★★★★★
-            </span>
-            <span>
-              {stats.app_store_rating.toFixed(1)} on the App Store ·{" "}
-              {formatPeopleCount(stats.total_users)} people tracking
-            </span>
+            {stats ? (
+              <>
+                <span className="text-primary" aria-hidden="true">★</span>
+                <span>
+                  {stats.app_store_rating.toFixed(1)} on the App Store ·{" "}
+                  {formatPeopleCount(stats.total_users)} people tracking
+                </span>
+              </>
+            ) : "CalorieCue for iPhone and iPad"}
           </p>
 
           <h1 className="text-hero text-foreground text-balance">
-            Pick your goal.
-            <br />
-            We&apos;ll do the <span className="text-primary-mid">math.</span>
+            Photo calorie counter <span className="text-primary-mid">for iPhone</span>
           </h1>
 
           <p className="max-w-[520px] text-lg leading-[1.45] text-muted-foreground text-pretty md:text-xl">
-            Lose, build, maintain, or gain — CalorieCue sets your daily calorie
-            target, then logs every meal from a single photo. No typing, no
-            portion guessing.
+            CalorieCue estimates calories, protein, carbs and fat from a single photo.
+            Check the portions, save your meal and see how it fits your daily calorie target.
           </p>
 
           {/* Goal selector */}
@@ -137,7 +136,10 @@ export function Hero({ selectedGoal, onGoalSelect, stats }: HeroProps) {
           </div>
 
           <p className="text-[13px] text-subtle">
-            Free to start · AI scans depend on eligibility
+            Free manual logging.{" "}
+            <a href="#pricing" className="underline underline-offset-2">
+              Check AI scan eligibility
+            </a>
           </p>
         </div>
 

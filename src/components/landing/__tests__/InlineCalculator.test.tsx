@@ -227,10 +227,10 @@ describe('InlineCalculator — architectural guarantees', () => {
 });
 
 describe('InlineCalculator — authority panel beside the calculator', () => {
-  it('renders the "Built on validated science" panel in the calculator section', () => {
+  it('shows how the calorie target is estimated beside the calculator', () => {
     setup();
     expect(
-      screen.getByRole('heading', { name: /built on validated science/i }),
+      screen.getByRole('heading', { name: /how we estimate your calorie target/i }),
     ).toBeInTheDocument();
     const link = screen
       .getAllByRole('link')

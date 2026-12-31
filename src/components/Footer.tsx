@@ -55,8 +55,8 @@ export default function Footer() {
               <span className="text-[17px] font-bold tracking-[-0.2px]">CalorieCue</span>
             </Link>
             <p className="text-sm leading-relaxed text-muted-foreground max-w-[300px]">
-              AI photo calorie tracker. One photo, three seconds, any cuisine.
-              Free on iOS.
+              Track calories and macros on iPhone. Log meals manually for free
+              or try AI photo estimates if eligible.
             </p>
             <AppStoreButton variant="solid" size="sm" location="footer" className="self-start" />
             <nav aria-label="Follow CalorieCue" className="flex flex-col gap-2 pt-1">

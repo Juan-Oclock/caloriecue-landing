@@ -3,17 +3,17 @@ import { render, screen } from '@testing-library/react';
 import { AuthorityPanel } from '@/components/landing/AuthorityPanel';
 
 describe('AuthorityPanel', () => {
-  it('renders the "Built on validated science" heading', () => {
+  it('introduces the calorie target calculation', () => {
     render(<AuthorityPanel />);
     expect(
-      screen.getByRole('heading', { name: /built on validated science/i }),
+      screen.getByRole('heading', { name: /how we estimate your calorie target/i }),
     ).toBeInTheDocument();
   });
 
-  it('states the Mifflin-St Jeor basis and the honest 10–15% caveat', () => {
+  it('cites the original Mifflin-St Jeor paper and explains the estimate', () => {
     render(<AuthorityPanel />);
-    expect(screen.getByText(/mifflin-st jeor/i)).toBeInTheDocument();
-    expect(screen.getByText(/10–15%/)).toBeInTheDocument();
+    expect(screen.getByRole('link', {name: /mifflin-st jeor/i})).toHaveAttribute('href', 'https://pubmed.ncbi.nlm.nih.gov/2305711/');
+    expect(screen.getByText(/starting point for adults/i)).toBeInTheDocument();
   });
 
   it('links to the methodology anchor', () => {

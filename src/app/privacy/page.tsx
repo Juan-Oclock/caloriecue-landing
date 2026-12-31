@@ -1,7 +1,7 @@
 import { Navigation, Footer } from "@/components";
 
 export const metadata = {
-  title: "Privacy Policy - CalorieCue",
+  title: "Privacy Policy",
   description: "CalorieCue Privacy Policy - Learn how we collect, use, and protect your data.",
   alternates: {
     canonical: "https://caloriecue.app/privacy",
