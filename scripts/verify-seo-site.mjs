@@ -1,6 +1,7 @@
 // Run against next start or the restored public domain. No JS, GA hits or
 // form submissions. Canonicals always point to the production origin.
 import assert from "node:assert/strict";
+import { readdirSync } from "node:fs";
 import { JSDOM } from "jsdom";
 
 const site = "https://caloriecue.app";
@@ -25,6 +26,13 @@ async function get(path, status = 200) {
 
 const robots = await (await get("/robots.txt")).text();
 assert(robots.includes("Sitemap: " + site + "/sitemap.xml"), "Missing sitemap in robots.txt");
+assert.doesNotMatch(robots, /crawl-delay:/i);
+const proofs = readdirSync("public").filter(file => /^[a-f0-9]{32}\.txt$/.test(file));
+assert.equal(proofs.length, 1);
+const proof = await get("/" + proofs[0]);
+assert.match(proof.headers.get("content-type") ?? "", /^text\/plain/i);
+assert.match(proof.headers.get("x-robots-tag") ?? "", /noindex/i);
+assert.equal(await proof.text(), proofs[0].slice(0, -4));
 const sitemap = await get("/sitemap.xml");
 assert.match(sitemap.headers.get("content-type") ?? "", /xml/);
 const xml = new JSDOM(await sitemap.text(), { contentType: "application/xml" });

@@ -1,0 +1,52 @@
+name: IndexNow
+on:
+  status:
+  schedule:
+    # Pick up public One Juan releases between Git deployments.
+    - cron: '21 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  statuses: read
+
+jobs:
+  notify:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'status' ||
+       (github.event.context == 'Vercel' && github.event.state == 'success' &&
+        github.event.sha == github.sha))
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    concurrency: caloriecue-indexnow-production
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - uses: actions/cache/restore@v4
+        with:
+          path: .indexnow/pages.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-v1-
+      - name: Require current, successfully deployed main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          test "$(gh api "$repo/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          state=$(gh api "$repo/commits/$GITHUB_SHA/status" --jq '.statuses[] | select(.context == "Vercel") | .state')
+          test "$state" = success
+      - id: sync
+        run: npm run indexnow -- --sync
+      - uses: actions/cache/save@v4
+        if: steps.sync.outputs.updated == 'true'
+        with:
+          path: .indexnow/pages.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}

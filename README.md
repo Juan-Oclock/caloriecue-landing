@@ -29,6 +29,22 @@ settings. `send_page_view: false` does not disable those history-triggered
 Enhanced Measurement events; the application sends its own sanitized virtual
 page views instead. See [Google's page-view guidance](https://developers.google.com/analytics/devguides/collection/ga4/views#disable_page_changes_based_on_browser_history_events).
 
+### IndexNow
+
+The IndexNow GitHub Action runs on successful Vercel status for the current
+`main` commit and every six hours for published One Juan changes. It compares
+public paths and content hashes against the previous snapshot. A missing cache
+seeds a fresh baseline without submitting the whole sitemap. Failed feeds and
+rejected requests leave the previous snapshot in place. The root text file is
+public proof of ownership and must stay accessible to crawlers.
+
+Update the date in `src/lib/seo-pages.ts` for substantial static page changes,
+including changes in shared components. For one-off changes after deployment,
+check `npm run indexnow -- --dry-run / /blog` and use `--send` in place of
+`--dry-run` with just the affected canonical paths. Use Bing Webmaster Tools
+to check receipt. HTTP 202 means verification is pending. Avoid resubmitting
+unchanged pages. Notifications do not guarantee indexing.
+
 ## Tech Stack
 
 - Next.js 15

@@ -10,6 +10,7 @@
     "newsletter": "node scripts/send-newsletter.js",
     "verify:seo-guides": "node scripts/verify-seo-guides.mjs",
     "verify:seo-site": "node scripts/verify-seo-site.mjs",
+    "indexnow": "node --import tsx scripts/indexnow.ts",
     "verify:static-routes": "node scripts/verify-static-routes.mjs",
     "test": "vitest",
     "test:run": "vitest run",

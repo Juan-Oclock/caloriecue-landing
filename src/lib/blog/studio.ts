@@ -2,9 +2,8 @@ import "server-only";
 import { cache } from "react";
 import { getPostBySlug } from "./index";
 import type { BlogPostMeta } from "./types";
+import { blogApi as api, validSlug } from "./public-api";
 
-const api =
-  "https://bxhgpvkkeyguovvyqsft.supabase.co/functions/v1/onejuan-blog";
 type Summary = {
   slug: string;
   title: string;
@@ -17,8 +16,6 @@ type Post = Summary & {
   seo_title: string;
   images: { index: number; role: string; alt: string }[];
 };
-const validSlug = (s: string) =>
-  s.length <= 160 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s);
 
 export async function studioPosts(): Promise<BlogPostMeta[]> {
   try {

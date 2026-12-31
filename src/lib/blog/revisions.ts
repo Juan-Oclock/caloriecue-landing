@@ -2,9 +2,9 @@ import "server-only";
 import { cache } from "react";
 import { type BlogPostMeta, getAllPosts, getPostBySlug } from "./index";
 import { studioPosts } from "./studio";
+import { blogApi } from "./public-api";
 
-const api =
-  "https://bxhgpvkkeyguovvyqsft.supabase.co/functions/v1/onejuan-blog?public=";
+const api = blogApi + "?public=";
 type Change = {
   slug: string;
   bundled: boolean;

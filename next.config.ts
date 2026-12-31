@@ -87,6 +87,11 @@ const nextConfig: NextConfig = {
 
     return [
       {
+        // Search engines must be able to fetch the IndexNow proof.
+        source: '/2054a941e3ac9229ddf5e13ddd22b5e1.txt',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
+      {
         source: '/downloads/caloriecue-food-reference-sources.csv',
         has: [{ type: 'query', key: 'download', value: '1' }],
         headers: [
