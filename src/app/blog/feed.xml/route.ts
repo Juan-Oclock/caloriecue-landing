@@ -1,6 +1,7 @@
 
 
 import { publishedPosts } from "@/lib/blog/revisions";
+import { snapshot } from "@/lib/seo-publications";
 export const revalidate = 60;
 export const dynamic = "force-static";
 
@@ -14,7 +15,13 @@ function escapeXml(text: string): string {
 }
 
 export async function GET() {
-  const posts = (await publishedPosts()).sort((a,b) => b.date.localeCompare(a.date));
+  // The scheduler reads only deployed public paths and content fingerprints.
+  // If the catalog is incomplete, continue serving RSS without a change set.
+  const [posts, versions] = await Promise.all([
+    publishedPosts(),
+    snapshot().catch(() => null),
+  ]);
+  posts.sort((a,b) => b.date.localeCompare(a.date));
   const newestPostDate = posts.map(p => p.dateModified ?? p.date).sort().at(-1);
   const lastBuildDate = newestPostDate
     ? new Date(newestPostDate).toUTCString()
@@ -35,7 +42,7 @@ export async function GET() {
     .join("\n");
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:cc="https://caloriecue.app/ns/publications">
   <channel>
     <title>CalorieCue Blog</title>
     <link>https://caloriecue.app/blog</link>
@@ -43,6 +50,7 @@ export async function GET() {
     <language>en-us</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="https://caloriecue.app/blog/feed.xml" rel="self" type="application/rss+xml" />
+    ${versions ? `<cc:versions>${escapeXml(JSON.stringify(versions))}</cc:versions>` : ""}
     ${items}
   </channel>
 </rss>`;

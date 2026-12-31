@@ -31,12 +31,14 @@ page views instead. See [Google's page-view guidance](https://developers.google.
 
 ### IndexNow
 
-The IndexNow GitHub Action runs on successful Vercel status for the current
-`main` commit and every six hours for published One Juan changes. It compares
-public paths and content hashes against the previous snapshot. A missing cache
-seeds a fresh baseline without submitting the whole sitemap. Failed feeds and
-rejected requests leave the previous snapshot in place. The root text file is
-public proof of ownership and must stay accessible to crawlers.
+Supabase Cron checks the production RSS feed every 15 minutes. Its namespaced
+`cc:versions` extension lists only public paths and content fingerprints.
+The private `indexnow.sync()` job processes the previous asynchronous response
+before queuing the next request. The first complete feed seeds a baseline.
+Later changes include new, revised and removed pages. Failed feeds and rejected
+requests leave the baseline in place. Check `indexnow.state` for status and
+pause `caloriecue-indexnow` in Supabase Cron if needed. The root text file
+is public proof of ownership and must stay accessible to crawlers.
 
 Update the date in `src/lib/seo-pages.ts` for substantial static page changes,
 including changes in shared components. For one-off changes after deployment,

@@ -1,6 +1,8 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { changedPaths, key, snapshot, submit } from "../lib/indexnow";
+import { snapshot } from "../../src/lib/seo-publications";
+import { GET } from "../../src/app/blog/feed.xml/route";
+import { key, submit } from "../lib/indexnow";
 import robots from "../../src/app/robots";
 import sitemap from "../../src/app/sitemap";
 
@@ -16,13 +18,15 @@ const article = {
   published_at: "2026-12-30T01:00:00Z",
 };
 
-it("matches current sitemap paths, skips drafts and seeds without sending a backlog", async () => {
+it("publishes only current sitemap paths in the RSS extension", async () => {
   feeds([article, { ...article, slug: "protein-per-calorie" }]);
   const current = await snapshot();
   const paths = (await sitemap()).map(entry => new URL(entry.url).pathname);
   expect(Object.keys(current).sort()).toEqual(paths.sort());
-  expect(changedPaths(null, current)).toEqual([]);
-  expect(changedPaths(current, current)).toEqual([]);
+  const xml = new DOMParser().parseFromString(await (await GET()).text(), "application/xml");
+  expect(xml.querySelector("parsererror")).toBeNull();
+  expect(JSON.parse(xml.getElementsByTagName("cc:versions")[0].textContent!)).toEqual(current);
+  expect(xml.querySelectorAll("item").length).toBeGreaterThan(0);
   expect(current["/blog/articles/protein-per-calorie"]).toBeUndefined();
 });
 
@@ -31,6 +35,9 @@ it("identifies new and removed articles, listing changes and same-day edits", as
   const before = await snapshot();
   feeds([article]);
   const added = await snapshot();
+  function changedPaths(a: Record<string,string>, b: Record<string,string>) {
+    return [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(path => a[path] !== b[path]).sort();
+  }
   const paths = ["/blog", "/blog/articles/new-food"];
   expect(changedPaths(before, added)).toEqual(paths);
   expect(changedPaths(added, before)).toEqual(paths);
@@ -42,14 +49,16 @@ it("identifies new and removed articles, listing changes and same-day edits", as
   expect(changedPaths(added, await snapshot())).toEqual([...paths, "/blog/protein-per-calorie"]);
 });
 
-it("fails closed on bad feeds and invalid prior cache entries", async () => {
+it("omits version data on publication outages without losing bundled RSS items", async () => {
   feeds(null);
   await expect(snapshot()).rejects.toThrow();
   feeds([{ ...article, slug: "../auth" }]);
   await expect(snapshot()).rejects.toThrow();
   vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
   await expect(snapshot()).rejects.toThrow(/503/);
-  expect(() => changedPaths({ "/": "a", "/blog": "b", "/admin": "c" }, {})).toThrow();
+  const rss = await (await GET()).text();
+  expect(rss).toContain("<item>");
+  expect(rss).not.toContain("<cc:versions>");
 });
 
 it("keeps the verification file readable while excluding non-content routes", () => {
