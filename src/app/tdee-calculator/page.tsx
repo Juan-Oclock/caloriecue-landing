@@ -11,7 +11,7 @@ import TDEECalculatorClient from "./TDEECalculatorClient";
 export const metadata: Metadata = {
   title: "Free TDEE Calculator for Daily Calories & Macros",
   description:
-    "Calculate your Total Daily Energy Expenditure (TDEE) with our free calculator. Get your BMR, macros, and personalized calorie targets for weight loss or muscle gain.",
+    "Use our free TDEE calculator to estimate daily calories burned, basal metabolic rate and macro targets for maintenance, weight loss or muscle gain.",
   keywords: [
     "TDEE calculator",
     "total daily energy expenditure calculator",

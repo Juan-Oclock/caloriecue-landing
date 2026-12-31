@@ -10,7 +10,7 @@ import { TableOfContents, ShareButtons, RelatedPosts, NewsletterSection, BlogTld
 import TrackedAppStoreLink from "@/components/TrackedAppStoreLink";
 import { AppleLogo } from "@/components/AppStoreButton";
 import { guidePost } from "@/lib/blog/revisions";
-import { guideSearchTitle } from "@/lib/blog/search-title";
+import { guideSearchDescription, guideSearchTitle } from "@/lib/blog/search-metadata";
 import { articleBody, visibleFaqs } from "@/lib/blog/article-body";
 import StudioMarkdown from "@/components/blog/StudioMarkdown";
 import { getAllPosts, extractHeadings, GOAL_TAGS } from "@/lib/blog";
@@ -49,7 +49,7 @@ export async function generateMetadata({
 
   return {
     title: guideSearchTitle(post),
-    description: post.description,
+    description: guideSearchDescription(post),
     alternates: {
       canonical: `https://caloriecue.app/blog/${post.slug}`,
     },

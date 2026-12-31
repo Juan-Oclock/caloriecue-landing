@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { getAllPosts, getPostBySlug } from "./blog";
 import { blogApi, validSlug } from "./blog/public-api";
-import { guideSearchTitle } from "./blog/search-title";
+import { guideSearchDescription, guideSearchTitle } from "./blog/search-metadata";
 import { staticPages } from "./seo-pages";
 
 type Snapshot = Record<string, string>;
@@ -49,15 +49,17 @@ export async function snapshot(): Promise<Snapshot> {
   const articles = Object.keys(pages).filter(p => p.startsWith("/blog/")).sort();
   pages["/blog"] = digest([pages["/blog"], articles.map(p => [p, pages[p]])]);
   // The listing still shows the editorial headline. Only the affected
-  // article should be announced when its search title alone changes.
+  // article should be announced when its search metadata alone changes.
   const revised = new Set(changes.filter(row => row.bundled).map(row => row.slug));
   for (const guide of guides) {
     if (revised.has(guide.slug)) continue;
     const title = guideSearchTitle(guide);
+    const description = guideSearchDescription(guide);
+    const path = "/blog/" + guide.slug;
     if (title !== (guide.metaTitle ?? guide.title)) {
-      const path = "/blog/" + guide.slug;
       pages[path] = digest([pages[path], title]);
     }
+    if (description !== guide.description) pages[path] = digest([pages[path], description]);
   }
   return pages;
 }

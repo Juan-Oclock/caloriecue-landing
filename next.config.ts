@@ -88,9 +88,10 @@ const nextConfig: NextConfig = {
     return [
       {
         // Bing reported this embedded SVG as a standalone HTML document.
-        // Keep the chart fetchable and leave other images and crawlers alone.
+        // Keep the illustration fetchable in the article. Bing Live URL
+        // ignored a user-agent-prefixed noindex for this image.
         source: '/blog/calories-per-100-calories.svg',
-        headers: [{ key: 'X-Robots-Tag', value: 'bingbot: noindex' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
       },
       {
         // Search engines must be able to fetch the IndexNow proof.

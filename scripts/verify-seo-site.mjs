@@ -36,7 +36,7 @@ assert.equal(await proof.text(), proofs[0].slice(0, -4));
 const chartPath = "/blog/calories-per-100-calories.svg";
 const chart = await get(chartPath);
 assert.match(chart.headers.get("content-type") ?? "", /^image\/svg\+xml/i);
-assert.match(chart.headers.get("x-robots-tag") ?? "", /^bingbot: noindex$/i);
+assert.match(chart.headers.get("x-robots-tag") ?? "", /^noindex$/i);
 const svg = new JSDOM(await chart.text(), { contentType: "image/svg+xml" });
 for (const tag of ["title", "desc"]) assert(svg.window.document.querySelector(tag)?.textContent.trim());
 svg.window.close();
@@ -70,6 +70,8 @@ for (const path of pages.keys()) {
   titles.add(doc.title);
   const descriptions = doc.head.querySelectorAll('meta[name="description"]');
   assert(descriptions.length === 1 && descriptions[0].content.trim(), "Missing or duplicate description on " + path);
+  const length = Array.from(descriptions[0].content.trim()).length;
+  assert(length >= 25 && length <= 160, "Description length on " + path + ": " + length);
   assert.equal(doc.querySelectorAll("h1").length, 1, "Expected one H1 on " + path);
   assert(doc.body.querySelector("h1")?.textContent.trim(), "Missing headline on " + path);
   for (const img of doc.images) {

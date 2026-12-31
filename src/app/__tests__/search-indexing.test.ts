@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import config from "../../../next.config";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import { articleBody, visibleFaqs } from "@/lib/blog/article-body";
-import { guideSearchTitle } from "@/lib/blog/search-title";
+import { guideSearchDescription, guideSearchTitle } from "@/lib/blog/search-metadata";
 import sitemap from "@/app/sitemap";
 
 vi.mock("@/lib/blog/revisions", () => ({
@@ -17,6 +17,18 @@ describe("Search Console regressions", () => {
       expect(Array.from(title).length, guide.slug).toBeLessThan(70);
       expect(titles.has(title), guide.slug).toBe(false);
       titles.add(title);
+    }
+  });
+
+  it("uses complete search descriptions in Bing's 25–160 character range", () => {
+    const descriptions = new Set<string>();
+    for (const guide of getAllPosts()) {
+      const text = guideSearchDescription(guide);
+      expect(Array.from(text).length, guide.slug).toBeGreaterThanOrEqual(25);
+      expect(Array.from(text).length, guide.slug).toBeLessThanOrEqual(160);
+      expect(descriptions.has(text), guide.slug).toBe(false);
+      descriptions.add(text);
+      expect(guideSearchDescription({ ...guide, revised: true })).toBe(guide.description);
     }
   });
 
