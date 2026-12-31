@@ -84,7 +84,12 @@ export default function CheatSheetForm({ contentSlug }: CheatSheetFormProps) {
             </span>
             <div>
               <h3 className="!m-0 !text-xl !font-bold !leading-tight">Your free calorie cheat sheet</h3>
-              <p className="!mb-0 !mt-1 text-sm text-muted-foreground">A practical guide to calories, portions, and everyday foods.</p>
+              <p className="!mb-0 !mt-1 text-sm text-muted-foreground">
+                Check the guide’s{" "}
+                <a href="/food-reference-sources" className="font-semibold text-primary-dark underline underline-offset-4">
+                  serving weights and sources for 80 foods
+                </a>.
+              </p>
             </div>
           </div>
           <fieldset className="mt-5 space-y-2.5" disabled={loading}>

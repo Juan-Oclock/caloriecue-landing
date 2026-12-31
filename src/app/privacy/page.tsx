@@ -1,4 +1,5 @@
 import { Navigation, Footer } from "@/components";
+import { appIconPreview } from "@/lib/seo-pages";
 
 export const metadata = {
   title: "Privacy Policy",
@@ -7,6 +8,7 @@ export const metadata = {
     canonical: "https://caloriecue.app/privacy",
   },
   openGraph: {
+    images: [appIconPreview],
     title: "Privacy Policy | CalorieCue",
     description: "Learn how CalorieCue collects, uses, and protects your data.",
     url: "https://caloriecue.app/privacy",
@@ -14,6 +16,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary",
+    images: [appIconPreview],
     title: "Privacy Policy | CalorieCue",
     description: "Learn how CalorieCue collects, uses, and protects your data.",
   },

@@ -8,6 +8,7 @@ const site = "https://caloriecue.app";
 const base = new URL(process.argv[2] ?? "http://localhost:3000");
 const pages = new Map();
 const titles = new Set();
+const descriptionsSeen = new Set();
 const internal = new Set();
 const redirects = new Map([
   ["/blog/why", "/blog/why-your-weight-fluctuates-daily"],
@@ -70,8 +71,19 @@ for (const path of pages.keys()) {
   titles.add(doc.title);
   const descriptions = doc.head.querySelectorAll('meta[name="description"]');
   assert(descriptions.length === 1 && descriptions[0].content.trim(), "Missing or duplicate description on " + path);
-  const length = Array.from(descriptions[0].content.trim()).length;
+  const description = descriptions[0].content.trim();
+  const length = Array.from(description).length;
   assert(length >= 25 && length <= 160, "Description length on " + path + ": " + length);
+  assert(!descriptionsSeen.has(description), "Duplicate description on " + path);
+  descriptionsSeen.add(description);
+  assert(doc.documentElement.lang, "Missing HTML language on " + path);
+  for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+    const image = doc.head.querySelector(selector)?.content;
+    assert(image && new URL(image).protocol === "https:", "Missing or invalid " + selector + " on " + path);
+  }
+  if (doc.querySelector('a[download][href="/downloads/caloriecue-cheat-sheet.pdf"]')) {
+    assert(doc.querySelector('a[href="/food-reference-sources"]'), "Missing food references on " + path);
+  }
   assert.equal(doc.querySelectorAll("h1").length, 1, "Expected one H1 on " + path);
   assert(doc.body.querySelector("h1")?.textContent.trim(), "Missing headline on " + path);
   for (const img of doc.images) {

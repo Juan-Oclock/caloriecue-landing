@@ -1,4 +1,5 @@
 import { Navigation, Footer } from "@/components";
+import { appIconPreview } from "@/lib/seo-pages";
 
 export const metadata = {
   title: "Terms of Service",
@@ -7,6 +8,7 @@ export const metadata = {
     canonical: "https://caloriecue.app/terms",
   },
   openGraph: {
+    images: [appIconPreview],
     title: "Terms of Service | CalorieCue",
     description: "Terms and conditions for using the CalorieCue app.",
     url: "https://caloriecue.app/terms",
@@ -14,6 +16,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary",
+    images: [appIconPreview],
     title: "Terms of Service | CalorieCue",
     description: "Terms and conditions for using the CalorieCue app.",
   },

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Navigation, Footer } from "@/components";
+import { appIconPreview } from "@/lib/seo-pages";
 import sourceAudit from "../../../assets/ebooks/calorie-counting-guide/food-reference-audit.json";
 
 export const metadata: Metadata = {
@@ -8,11 +9,18 @@ export const metadata: Metadata = {
     "Sources, serving weights, and calorie estimates for the 80 foods in CalorieCue’s calorie counting guide.",
   alternates: { canonical: "https://caloriecue.app/food-reference-sources" },
   openGraph: {
+    type: "website",
+    images: [appIconPreview],
     url: "/food-reference-sources",
     title: "Food Reference Sources | CalorieCue",
     description: "Check serving weights, calorie estimates and sources for 80 foods in the calorie counting guide.",
   },
-  twitter: { card: "summary", title: "Food Reference Sources | CalorieCue", description: "Serving weights, calories and sources for 80 foods." },
+  twitter: {
+    card: "summary",
+    images: [appIconPreview],
+    title: "Food Reference Sources | CalorieCue",
+    description: "Serving weights, calories and sources for 80 foods.",
+  },
 };
 
 type SourceRow = {

@@ -35,6 +35,13 @@ describe("CheatSheetForm", () => {
 
   afterEach(() => vi.unstubAllGlobals());
 
+  it("links to the 80 food references without requiring an email or download", () => {
+    render(<CheatSheetForm contentSlug="calorie-counting-cheat-sheet" />);
+    const link = screen.getByRole("link", { name: /serving weights and sources for 80 foods/i });
+    expect(link).toHaveAttribute("href", "/food-reference-sources");
+    expect(link).not.toHaveAttribute("download");
+  });
+
   it("offers the PDF without an email and records the download separately from leads", () => {
     render(<CheatSheetForm contentSlug="calorie-counting-cheat-sheet" />);
     const link = screen.getByRole("link", { name: /download pdf instantly/i });

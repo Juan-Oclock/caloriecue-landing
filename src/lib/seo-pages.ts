@@ -1,5 +1,13 @@
 // Shared by the XML sitemap and post-deployment IndexNow notifications.
 export const site = "https://caloriecue.app";
+// A page-specific openGraph or twitter object replaces the layout's preview.
+export const appIconPreview = {
+  url: site + "/app-icons/1024.png",
+  width: 1024,
+  height: 1024,
+  alt: "CalorieCue app icon",
+};
+
 export const staticPages = {
   "/": "2026-12-31",
   "/tdee-calculator": "2026-12-31",
