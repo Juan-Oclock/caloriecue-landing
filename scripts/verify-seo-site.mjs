@@ -1,7 +1,7 @@
 // Run against next start or the restored public domain. No JS, GA hits or
 // form submissions. Canonicals always point to the production origin.
 import assert from "node:assert/strict";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { JSDOM } from "jsdom";
 
 const site = "https://caloriecue.app";
@@ -34,6 +34,12 @@ const proof = await get("/" + proofs[0]);
 assert.match(proof.headers.get("content-type") ?? "", /^text\/plain/i);
 assert.match(proof.headers.get("x-robots-tag") ?? "", /noindex/i);
 assert.equal(await proof.text(), proofs[0].slice(0, -4));
+const csvPath = "/downloads/caloriecue-food-reference-sources.csv";
+const sourcesPath = "/food-reference-sources";
+const ebook = await get(csvPath, 307);
+assert.equal(new URL(ebook.headers.get("location"), base).href, new URL(sourcesPath, base).href);
+await ebook.body?.cancel();
+
 const chartPath = "/blog/calories-per-100-calories.svg";
 const chart = await get(chartPath);
 assert.match(chart.headers.get("content-type") ?? "", /^image\/svg\+xml/i);
@@ -53,6 +59,7 @@ for (const loc of xml.window.document.querySelectorAll("urlset > url > loc")) {
 }
 xml.window.close();
 assert(!pages.has(chartPath));
+assert(pages.has(sourcesPath) && !pages.has(csvPath));
 for (const path of ["/", "/blog", "/tdee-calculator", ...redirects.values()]) {
   assert(pages.has(path), "Missing from sitemap: " + path);
 }
@@ -77,6 +84,18 @@ for (const path of pages.keys()) {
   assert(!descriptionsSeen.has(description), "Duplicate description on " + path);
   descriptionsSeen.add(description);
   assert(doc.documentElement.lang, "Missing HTML language on " + path);
+  if (path === sourcesPath) {
+    const form = doc.querySelector('form[method="get"][action="' + csvPath + '"]');
+    assert(form?.querySelector('button[type="submit"]'), "Missing CSV download control");
+    const params = new URLSearchParams(new dom.window.FormData(form));
+    assert.equal(params.toString(), "download=1");
+    const csv = await get(csvPath + "?" + params);
+    assert.match(csv.headers.get("x-robots-tag") ?? "", /^noindex$/i);
+    assert.match(csv.headers.get("content-type") ?? "", /^text\/csv/i);
+    assert.match(csv.headers.get("content-disposition") ?? "", /^attachment; filename="caloriecue-food-reference-sources\.csv"$/i);
+    assert.deepEqual(Buffer.from(await csv.arrayBuffer()), readFileSync("public" + csvPath));
+    assert.equal(doc.querySelectorAll("tbody tr").length, 80);
+  }
   for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
     const image = doc.head.querySelector(selector)?.content;
     assert(image && new URL(image).protocol === "https:", "Missing or invalid " + selector + " on " + path);
@@ -99,6 +118,7 @@ for (const path of pages.keys()) {
   if (path === "/") assert(schema.some(s => s["@type"] === "SoftwareApplication" && s.name === "CalorieCue"));
   if (path.startsWith("/blog/")) assert(schema.some(s => s["@type"] === "BlogPosting"), path);
   for (const a of doc.links) {
+    assert(a.origin !== site || a.pathname !== csvPath, "Link to the readable reference table on " + path);
     if (a.origin === site) internal.add(a.pathname + a.search + a.hash);
   }
   pages.set(path, new Set([...doc.querySelectorAll("[id]")].map(el => el.id)));

@@ -102,6 +102,8 @@ const nextConfig: NextConfig = {
         source: '/downloads/caloriecue-food-reference-sources.csv',
         has: [{ type: 'query', key: 'download', value: '1' }],
         headers: [
+          // The searchable version of these rows lives at /food-reference-sources.
+          { key: 'X-Robots-Tag', value: 'noindex' },
           { key: 'Content-Type', value: 'text/csv; charset=utf-8' },
           {
             key: 'Content-Disposition',

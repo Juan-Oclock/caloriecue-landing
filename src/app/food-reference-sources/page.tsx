@@ -34,7 +34,7 @@ type SourceRow = {
 };
 
 const rows: SourceRow[] = sourceAudit;
-const csvUrl = "/downloads/caloriecue-food-reference-sources.csv?download=1";
+const csvPath = "/downloads/caloriecue-food-reference-sources.csv";
 
 export default function FoodReferenceSources() {
   return (
@@ -58,13 +58,16 @@ export default function FoodReferenceSources() {
             The serving details and sources behind the guide’s 80 food entries.
             Browse them below, or download the spreadsheet to keep a copy.
           </p>
-          <a
-            href={csvUrl}
-            download="caloriecue-food-reference-sources.csv"
-            className="mt-6 inline-flex rounded-xl bg-primary px-5 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-          >
-            Download CSV
-          </a>
+          {/* Request the attachment on demand. The table here is the public search result. */}
+          <form method="get" action={csvPath} className="mt-6">
+            <input type="hidden" name="download" value="1" />
+            <button
+              type="submit"
+              className="inline-flex rounded-xl bg-primary px-5 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              Download CSV
+            </button>
+          </form>
           <p className="mt-3 text-sm text-muted-foreground">
             80 entries · CSV spreadsheet · Reviewed November 3, 2026
           </p>
